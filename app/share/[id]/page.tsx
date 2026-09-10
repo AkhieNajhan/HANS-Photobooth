@@ -175,6 +175,15 @@ export default function PublicSharePage() {
 
     const fetchCustomization = async () => {
       try {
+        // Fetch default booth config first
+        const { data: cfgRow } = await supabase
+          .from("booth_config")
+          .select("config_json")
+          .eq("id", "00000000-0000-0000-0000-000000000000")
+          .single();
+        const config = cfgRow?.config_json as any || {};
+        const globalBgTheme = config.bgTheme || "sunset";
+
         let eventFound = false;
 
         const photoEventName = photoData.event_name;
@@ -201,7 +210,7 @@ export default function PublicSharePage() {
 
               if (template) {
                 setEventConfig({
-                  bgTheme: template.bg_theme || "sunset",
+                  bgTheme: template.bg_theme || globalBgTheme,
                   fontStyle: template.font_style || "inter",
                   logoUrl: template.logo_url || event.logo_url || "",
                 });
@@ -216,7 +225,7 @@ export default function PublicSharePage() {
               }
             } else {
               setEventConfig({
-                bgTheme: event.bg_theme || "sunset",
+                bgTheme: globalBgTheme,
                 fontStyle: "inter",
                 logoUrl: event.logo_url || "",
               });
@@ -226,25 +235,16 @@ export default function PublicSharePage() {
         }
 
         // Fallback to default booth config if no matching event is found
-        if (!eventFound) {
-          const { data: cfgRow, error: cfgErr } = await supabase
-            .from("booth_config")
-            .select("config_json")
-            .eq("id", "00000000-0000-0000-0000-000000000000")
-            .single();
-
-          if (!cfgErr && cfgRow && cfgRow.config_json) {
-            const config = cfgRow.config_json as any;
-            if (config.eventName && config.eventName.trim()) {
-              setEventName(config.eventName.trim());
-            }
-            setEventConfig({
-              bgTheme: config.bgTheme || "sunset",
-              fontStyle: config.fontStyle || "inter",
-              logoUrl: config.logoUrl || "",
-            });
-            setCustomization(null);
+        if (!eventFound && config) {
+          if (config.eventName && config.eventName.trim()) {
+            setEventName(config.eventName.trim());
           }
+          setEventConfig({
+            bgTheme: globalBgTheme,
+            fontStyle: config.fontStyle || "inter",
+            logoUrl: config.logoUrl || "",
+          });
+          setCustomization(null);
         }
       } catch (err) {
         console.error("Gagal memuat kustomisasi halaman share:", err);
@@ -322,14 +322,30 @@ export default function PublicSharePage() {
   const assets = useMemo((): AssetItem[] => {
     if (!photoData) return [];
     const list: AssetItem[] = [];
-    const baseName = eventName.replace(/\s+/g, "_");
+    
+    const getFormattedTime = (dateStr?: string) => {
+      const date = dateStr ? new Date(dateStr) : new Date();
+      const validDate = isNaN(date.getTime()) ? new Date() : date;
+      const YYYY = validDate.getFullYear();
+      const MM = String(validDate.getMonth() + 1).padStart(2, "0");
+      const DD = String(validDate.getDate()).padStart(2, "0");
+      const hh = String(validDate.getHours()).padStart(2, "0");
+      const mm = String(validDate.getMinutes()).padStart(2, "0");
+      const ss = String(validDate.getSeconds()).padStart(2, "0");
+      return `${YYYY}${MM}${DD}_${hh}${mm}${ss}`;
+    };
+
+    const timeSuffix = getFormattedTime(photoData.created_at);
+    const cleanName = (photoData.customer_name || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+    const cleanPhone = (photoData.customer_phone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+    const baseFilename = `${cleanName}-${cleanPhone}-${timeSuffix}`;
     
     list.push({
       id: "strip",
       name: "Foto Strip Final",
       type: "strip",
       url: photoData.data_url,
-      filename: `${baseName}_strip_${photoData.id}.png`,
+      filename: `${baseFilename}-strip.png`,
       thumbnail: photoData.data_url,
     });
 
@@ -339,7 +355,7 @@ export default function PublicSharePage() {
         name: `Foto Satuan ${idx + 1}`,
         type: "photo",
         url: photo,
-        filename: `${baseName}_photo_${idx + 1}_${photoData.id}.png`,
+        filename: `${baseFilename}-photo-${idx + 1}.png`,
         thumbnail: photo,
       });
     });
@@ -350,13 +366,13 @@ export default function PublicSharePage() {
         name: "Video Kumpulan Foto",
         type: "video",
         url: videoUrl,
-        filename: `${baseName}_video_${photoData.id}.${videoExtension}`,
+        filename: `${baseFilename}-video.${videoExtension}`,
         thumbnail: capturedPhotos[0] || null,
       });
     }
 
     return list;
-  }, [photoData, capturedPhotos, videoUrl, videoExtension, eventName]);
+  }, [photoData, capturedPhotos, videoUrl, videoExtension]);
 
   const handleDownloadSingle = async (asset: AssetItem) => {
     if (!asset.url) return;
@@ -401,8 +417,20 @@ export default function PublicSharePage() {
       const zipUrl = URL.createObjectURL(zipBlob);
 
       const link = document.createElement("a");
-      const zipPrefix = eventName.replace(/\s+/g, "_");
-      link.download = `${zipPrefix}_session_${id}_assets.zip`;
+      const timeSuffix = (() => {
+        const date = photoData?.created_at ? new Date(photoData.created_at) : new Date();
+        const validDate = isNaN(date.getTime()) ? new Date() : date;
+        const YYYY = validDate.getFullYear();
+        const MM = String(validDate.getMonth() + 1).padStart(2, "0");
+        const DD = String(validDate.getDate()).padStart(2, "0");
+        const hh = String(validDate.getHours()).padStart(2, "0");
+        const mm = String(validDate.getMinutes()).padStart(2, "0");
+        const ss = String(validDate.getSeconds()).padStart(2, "0");
+        return `${YYYY}${MM}${DD}_${hh}${mm}${ss}`;
+      })();
+      const cleanName = (photoData?.customer_name || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+      const cleanPhone = (photoData?.customer_phone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+      link.download = `${cleanName}-${cleanPhone}-${timeSuffix}-all-assets.zip`;
       link.href = zipUrl;
       link.click();
 

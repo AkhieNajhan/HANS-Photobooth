@@ -3,6 +3,7 @@
 import { Calendar, Image as ImageIcon, TrendingUp, CalendarDays } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { EventItem, PhotoStripStat } from "../types";
+import { usePhotoboothStore } from "../../../hooks/usePhotoboothStore";
 
 interface EventStatsProps {
   eventsList: EventItem[];
@@ -11,6 +12,8 @@ interface EventStatsProps {
 }
 
 export default function EventStats({ eventsList, activeEvent, activeStats }: EventStatsProps) {
+  const { config } = usePhotoboothStore();
+  
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <Card className="bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/60 rounded-xl">
@@ -52,7 +55,7 @@ export default function EventStats({ eventsList, activeEvent, activeStats }: Eve
             <p className="text-sm font-bold text-zinc-800 dark:text-zinc-100 font-mono">
               Rp {activeEvent ? (activeStats.amount).toLocaleString("id-ID") : 0}
             </p>
-            <p className="text-[9px] text-zinc-500">Harga: Rp {activeEvent ? (activeEvent.price_per_session).toLocaleString("id-ID") : 0}/sesi</p>
+            <p className="text-[9px] text-zinc-500">Harga: Rp {activeEvent ? (config.pricePerSession ?? 25000).toLocaleString("id-ID") : 0}/sesi</p>
           </div>
           <div className="w-9 h-9 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-500 shrink-0">
             <TrendingUp className="w-4.5 h-4.5" />

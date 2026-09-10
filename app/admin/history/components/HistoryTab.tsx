@@ -288,18 +288,23 @@ export default function HistoryTab({
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={async () => {
+                              const cleanName = (photo.customerName || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+                              const cleanPhone = (photo.customerPhone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+                              const cleanTime = (photo.timestamp || "").trim().replace(/[^a-zA-Z0-9]/g, "_") || "waktu";
+                              const formattedFilename = `${cleanName}-${cleanPhone}-${cleanTime}.png`;
+
                               try {
                                 const response = await fetch(photo.dataUrl);
                                 const blob = await response.blob();
                                 const localUrl = URL.createObjectURL(blob);
                                 const link = document.createElement("a");
-                                link.download = `photobooth-${photo.id}.png`;
+                                link.download = formattedFilename;
                                 link.href = localUrl;
                                 link.click();
                                 setTimeout(() => URL.revokeObjectURL(localUrl), 100);
                               } catch (err) {
                                 const link = document.createElement("a");
-                                link.download = `photobooth-${photo.id}.png`;
+                                link.download = formattedFilename;
                                 link.href = photo.dataUrl;
                                 link.click();
                               }

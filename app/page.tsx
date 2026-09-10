@@ -60,6 +60,8 @@ export default function LandingPage() {
   const { config, photos } = usePhotoboothStore();
   const router = useRouter();
 
+  const landingPhotos = photos.filter((p) => p.showOnLanding);
+
   const [theme, setTheme] = useState<"dark" | "light">("light");
   const [currentOperator, setCurrentOperator] = useState<string | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoStrip | null>(null);
@@ -435,23 +437,25 @@ export default function LandingPage() {
               </div>
               <div className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 px-4 py-2 rounded-full border border-slate-100 dark:border-slate-800 text-sm text-slate-600 font-bold shadow-sm w-fit">
                 <ImageIcon className="w-4 h-4 text-sky-400" />
-                {photos.length} Momen Tersimpan
+                {landingPhotos.length} Momen Terpilih
               </div>
             </div>
 
-            {photos.length === 0 ? (
+            {landingPhotos.length === 0 ? (
               <div className="py-24 border-2 border-dashed border-rose-200 dark:border-slate-800 rounded-3xl flex flex-col items-center justify-center gap-4 bg-white/50 dark:bg-slate-900/20">
                 <div className="w-16 h-16 rounded-full bg-rose-50 dark:bg-slate-800/50 flex items-center justify-center">
                   <Heart className="w-8 h-8 text-rose-300" />
                 </div>
                 <div className="text-center">
-                  <p className="text-base font-bold text-slate-700 dark:text-slate-200">Belum ada foto nih!</p>
-                  <p className="text-sm font-medium text-slate-500 mt-1">Ayo jadi yang pertama memajang senyummu di sini.</p>
+                  <p className="text-base font-bold text-slate-700 dark:text-slate-200">Belum ada foto pilihan nih!</p>
+                  <p className="text-sm font-medium text-slate-500 mt-1 max-w-md px-4">
+                    Foto pilihan dari Galeri Hasil Jepretan akan dipajang oleh Admin di sini.
+                  </p>
                 </div>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                {photos.slice(0, 10).map((photo: PhotoStrip, idx: number) => (
+                {landingPhotos.slice(0, 10).map((photo: PhotoStrip, idx: number) => (
                   <div 
                     key={photo.id} 
                     onClick={() => setSelectedPhoto(photo)}

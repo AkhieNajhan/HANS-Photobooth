@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Plus, Search, Loader2, Calendar, ExternalLink, Copy, Check } from "lucide-react";
+import { Plus, Search, Loader2, Calendar } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,18 +84,8 @@ export default function EventsPage() {
   
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"all" | "active" | "past">("all");
-  const [copiedLink, setCopiedLink] = useState(false);
 
   const activeEvent = eventsList.find((e) => e.is_active);
-
-  const handleCopyOperatorLink = () => {
-    if (typeof window === "undefined") return;
-    const link = window.location.origin + (activeEvent ? `/operator/${activeEvent.slug}?step=registrasi` : "/operator?step=event-terjadwal");
-    navigator.clipboard.writeText(link);
-    setCopiedLink(true);
-    toast.success("Link operator berhasil disalin!");
-    setTimeout(() => setCopiedLink(false), 2000);
-  };
 
   // Modal States
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -159,22 +149,6 @@ export default function EventsPage() {
     return () => { supabase.removeChannel(channel); };
   }, [isTableMissing, fetchEvents]);
 
-  const base64ToBlob = async (base64: string): Promise<Blob> => {
-    const res = await fetch(base64);
-    return await res.blob();
-  };
-
-  const uploadEventAsset = async (base64: string, prefix: "logo" | "qris", evId: string): Promise<string> => {
-    if (!base64.startsWith("data:")) return base64;
-    const blob = await base64ToBlob(base64);
-    const ext = blob.type === "image/jpeg" ? "jpg" : "png";
-    const path = `${prefix}_${evId}_${Date.now()}.${ext}`;
-    const { error } = await supabase.storage.from("event-assets").upload(path, blob, { contentType: blob.type || "image/png", upsert: true });
-    if (error) throw error;
-    const { data } = supabase.storage.from("event-assets").getPublicUrl(path);
-    return data.publicUrl;
-  };
-
   const handleActivateEvent = async (event: EventItem) => {
     const loadingToast = toast.loading(`Mengaktifkan event "${event.name}"...`);
     try {
@@ -216,20 +190,14 @@ export default function EventsPage() {
     }
 
     try {
-      let uploadedLogoUrl = formData.logo_url;
-      if (uploadedLogoUrl && uploadedLogoUrl.startsWith("data:")) uploadedLogoUrl = await uploadEventAsset(uploadedLogoUrl, "logo", slugVal);
-      
-      let uploadedQrisUrl = formData.qris_url;
-      if (uploadedQrisUrl && uploadedQrisUrl.startsWith("data:")) uploadedQrisUrl = await uploadEventAsset(uploadedQrisUrl, "qris", slugVal);
-
       const payload = {
         slug: slugVal,
-        name: formData.name, date: formData.date, location: formData.location, price_per_session: formData.price_per_session,
-        logo_url: uploadedLogoUrl, qris_url: uploadedQrisUrl,
-        allowed_presets: formData.allowed_presets, allowed_filters: formData.allowed_filters, allowed_stickers: formData.allowed_stickers,
-        bg_theme: formData.bg_theme || "sunset",
-        show_payment: formData.show_payment !== false,
-        show_setup: formData.show_setup !== false,
+        name: formData.name,
+        date: formData.date,
+        location: formData.location,
+        allowed_presets: formData.allowed_presets,
+        allowed_filters: formData.allowed_filters,
+        allowed_stickers: formData.allowed_stickers,
         ui_template_id: formData.ui_template_id || null,
         updated_at: new Date().toISOString(),
       };
@@ -300,24 +268,6 @@ export default function EventsPage() {
           <p className="text-sm text-zinc-500 dark:text-zinc-400">Buat, aktifkan, dan kelola profil event khusus untuk operator booth Anda.</p>
         </div>
         <div className="flex items-center gap-3 flex-wrap w-full sm:w-auto">
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Button 
-              onClick={() => window.open(activeEvent ? `/operator/${activeEvent.slug}?step=registrasi` : "/operator?step=event-terjadwal", "_blank")} 
-              variant="outline" 
-              className="h-10 text-sm font-semibold px-4 rounded-xl border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-350 hover:bg-zinc-50 dark:hover:bg-zinc-900 cursor-pointer shadow-sm flex-1 sm:flex-initial flex items-center justify-center gap-1.5"
-            >
-              <ExternalLink className="w-4 h-4" /> Kunjungi Operator
-            </Button>
-            <Button
-              type="button"
-              onClick={handleCopyOperatorLink}
-              variant="outline"
-              className="h-10 w-10 p-0 rounded-xl border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer transition-colors flex items-center justify-center shadow-sm shrink-0"
-              title="Salin Link Operator"
-            >
-              {copiedLink ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
-            </Button>
-          </div>
           <Button onClick={() => { setSelectedEvent(null); setFormMode("add"); setIsFormOpen(true); }} className="h-10 text-sm font-semibold px-4.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 transition-colors flex items-center gap-2 cursor-pointer border-none w-full sm:w-auto justify-center">
             <Plus className="w-4 h-4" /> Tambah Event Baru
           </Button>

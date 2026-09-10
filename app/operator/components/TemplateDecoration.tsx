@@ -821,19 +821,19 @@ export default function TemplateDecoration({
           `}} />
 
           {/* Elegant double line borders around the entire screen */}
-          <div className="absolute inset-4 sm:inset-6 md:inset-8 border border-white/5 pointer-events-none z-0 rounded-2xl" />
-          <div className="absolute inset-5 sm:inset-7 md:inset-9 border-2 border-double border-amber-500/10 dark:border-amber-500/5 pointer-events-none z-0 rounded-2xl" />
+          <div className="absolute inset-4 sm:inset-6 md:inset-8 border border-slate-300/40 dark:border-white/5 pointer-events-none z-0 rounded-2xl" />
+          <div className="absolute inset-5 sm:inset-7 md:inset-9 border-2 border-double border-amber-500/20 dark:border-amber-500/5 pointer-events-none z-0 rounded-2xl" />
 
           {/* Soft elegant vertical alignment line */}
-          <div className="absolute top-0 bottom-0 left-[50%] w-[1px] bg-gradient-to-b from-transparent via-amber-500/10 to-transparent pointer-events-none z-0 hidden lg:block" />
+          <div className="absolute top-0 bottom-0 left-[50%] w-[1px] bg-gradient-to-b from-transparent via-amber-500/20 dark:via-amber-500/10 to-transparent pointer-events-none z-0 hidden lg:block" />
 
           {/* Royal navy and gold glowing ambient lights */}
-          <div className="absolute top-[-10%] left-[20%] w-[55vw] aspect-square rounded-full bg-blue-900/15 dark:bg-indigo-950/15 blur-[120px]" />
-          <div className="absolute bottom-[-10%] left-[50%] w-[45vw] aspect-square rounded-full bg-amber-500/10 dark:bg-amber-600/5 blur-[100px]" />
+          <div className="absolute top-[-10%] left-[20%] w-[55vw] aspect-square rounded-full bg-sky-200/40 dark:bg-indigo-950/15 blur-[120px]" />
+          <div className="absolute bottom-[-10%] left-[50%] w-[45vw] aspect-square rounded-full bg-amber-300/30 dark:bg-amber-600/5 blur-[100px]" />
 
           {/* Concentric Sunburst / Certificate Flourish Pattern in Background */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-[0.03] dark:opacity-[0.05]">
-            <svg viewBox="0 0 800 800" className="w-[85vw] h-[85vh] text-amber-500 fill-none stroke-current" strokeWidth="0.75">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 opacity-[0.08] dark:opacity-[0.05]">
+            <svg viewBox="0 0 800 800" className="w-[85vw] h-[85vh] text-amber-600 dark:text-amber-500 fill-none stroke-current" strokeWidth="0.75">
               <circle cx="400" cy="400" r="100" />
               <circle cx="400" cy="400" r="180" strokeDasharray="4 4" />
               <circle cx="400" cy="400" r="260" />
@@ -855,31 +855,31 @@ export default function TemplateDecoration({
           </div>
 
           {/* Glowing floating Bokeh Circles (Classic & Elegant) */}
-          <div className="absolute left-[8%] w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500/10 to-yellow-400/5 backdrop-blur-[2px] border border-amber-500/10 animate-bokeh-1 pointer-events-none" style={{ left: '8%', animationDelay: '0s' }} />
-          <div className="absolute right-[12%] w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600/10 to-indigo-500/5 backdrop-blur-[2px] border border-white/5 animate-bokeh-2 pointer-events-none" style={{ right: '12%', animationDelay: '4s' }} />
+          <div className="absolute left-[8%] w-16 h-16 rounded-full bg-gradient-to-tr from-amber-500/10 to-yellow-400/5 backdrop-blur-[2px] border border-amber-500/20 animate-bokeh-1 pointer-events-none" style={{ left: '8%', animationDelay: '0s' }} />
+          <div className="absolute right-[12%] w-24 h-24 rounded-full bg-gradient-to-tr from-sky-400/20 to-indigo-500/10 backdrop-blur-[2px] border border-slate-300/40 dark:border-white/5 animate-bokeh-2 pointer-events-none" style={{ right: '12%', animationDelay: '4s' }} />
           <div className="absolute left-[35%] w-12 h-12 rounded-full border border-amber-500/20 animate-bokeh-3 pointer-events-none" style={{ left: '35%', animationDelay: '8s' }} />
-          <div className="absolute right-[28%] w-20 h-20 rounded-full bg-gradient-to-tr from-yellow-500/5 to-amber-600/10 backdrop-blur-[3px] border border-white/10 animate-bokeh-4 pointer-events-none" style={{ right: '28%', animationDelay: '2s' }} />
+          <div className="absolute right-[28%] w-20 h-20 rounded-full bg-gradient-to-tr from-yellow-500/10 to-amber-600/10 backdrop-blur-[3px] border border-slate-300/40 dark:border-white/10 animate-bokeh-4 pointer-events-none" style={{ right: '28%', animationDelay: '2s' }} />
 
           {/* Premium Academic/Elegant Floating Illustrations - LEFT SIDE */}
           {!hideSidePanels && (
-            <div className="absolute left-[3%] top-[24%] w-24 h-56 rounded-2xl bg-white/[0.03] dark:bg-black/30 border border-white/15 dark:border-zinc-800/40 shadow-2xl backdrop-blur-md p-3.5 flex flex-col items-center justify-between opacity-90 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-3 hover:rotate-[-5deg] hover:border-amber-500/30 hover:shadow-[0_25px_50px_-12px_rgba(245,158,11,0.15)] group animate-cap-float before:absolute before:inset-1.5 before:rounded-xl before:border before:border-amber-500/10 before:pointer-events-none hidden xl:flex">
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/20 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
-                <GraduationCap className="w-7 h-7 text-amber-500 animate-gold-glow" />
+            <div className="absolute left-[3%] top-[24%] w-24 h-56 rounded-2xl bg-white/80 dark:bg-black/30 border border-slate-200 dark:border-zinc-800/40 shadow-2xl backdrop-blur-md p-3.5 flex flex-col items-center justify-between opacity-90 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-3 hover:rotate-[-5deg] hover:border-amber-500/30 hover:shadow-[0_25px_50px_-12px_rgba(245,158,11,0.15)] group animate-cap-float before:absolute before:inset-1.5 before:rounded-xl before:border before:border-amber-500/20 dark:before:border-amber-500/10 before:pointer-events-none hidden xl:flex">
+              <div className="w-16 h-16 rounded-xl bg-amber-50 dark:bg-gradient-to-br dark:from-amber-500/10 dark:to-amber-600/20 border border-amber-200 dark:border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                <GraduationCap className="w-7 h-7 text-amber-600 dark:text-amber-500 animate-gold-glow" />
               </div>
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/20 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
-                <Award className="w-7 h-7 text-amber-500 animate-gold-glow" />
+              <div className="w-16 h-16 rounded-xl bg-amber-50 dark:bg-gradient-to-br dark:from-amber-500/10 dark:to-amber-600/20 border border-amber-200 dark:border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                <Award className="w-7 h-7 text-amber-600 dark:text-amber-500 animate-gold-glow" />
               </div>
-              <div className="text-center font-serif text-[7px] tracking-[0.25em] text-amber-500 font-bold uppercase select-none mt-1">GRADUATION</div>
+              <div className="text-center font-serif text-[7px] tracking-[0.25em] text-amber-700 dark:text-amber-500 font-bold uppercase select-none mt-1">GRADUATION</div>
             </div>
           )}
 
           {/* Premium Academic/Elegant Floating Illustrations - RIGHT SIDE */}
           {!hideSidePanels && (
-            <div className="absolute right-[3%] top-[22%] w-26 h-40 rounded-2xl bg-white/[0.03] dark:bg-black/30 border border-white/15 dark:border-zinc-800/40 shadow-2xl backdrop-blur-md p-3.5 flex flex-col justify-between opacity-90 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-3 hover:rotate-[5deg] hover:border-amber-500/30 hover:shadow-[0_25px_50px_-12px_rgba(245,158,11,0.15)] group animate-trophy-float before:absolute before:inset-1.5 before:rounded-xl before:border before:border-amber-500/10 before:pointer-events-none hidden xl:flex">
-              <div className="w-full aspect-square rounded-xl bg-gradient-to-br from-amber-500/10 to-amber-600/20 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
-                <Trophy className="w-8 h-8 text-amber-500 animate-gold-glow" />
+            <div className="absolute right-[3%] top-[22%] w-26 h-40 rounded-2xl bg-white/80 dark:bg-black/30 border border-slate-200 dark:border-zinc-800/40 shadow-2xl backdrop-blur-md p-3.5 flex flex-col justify-between opacity-90 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-3 hover:rotate-[5deg] hover:border-amber-500/30 hover:shadow-[0_25px_50px_-12px_rgba(245,158,11,0.15)] group animate-trophy-float before:absolute before:inset-1.5 before:rounded-xl before:border before:border-amber-500/20 dark:before:border-amber-500/10 before:pointer-events-none hidden xl:flex">
+              <div className="w-full aspect-square rounded-xl bg-amber-50 dark:bg-gradient-to-br dark:from-amber-500/10 dark:to-amber-600/20 border border-amber-200 dark:border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                <Trophy className="w-8 h-8 text-amber-600 dark:text-amber-500 animate-gold-glow" />
               </div>
-              <div className="text-center text-[8px] font-serif font-bold text-amber-500 uppercase tracking-[0.18em] mt-2 select-none">CLASS OF 2026</div>
+              <div className="text-center text-[8px] font-serif font-bold text-amber-700 dark:text-amber-500 uppercase tracking-[0.18em] mt-2 select-none">CLASS OF 2026</div>
             </div>
           )}
 
@@ -912,20 +912,20 @@ export default function TemplateDecoration({
       {!hideSidePanels && (
         <>
           <div className="absolute left-[5%] top-[20%] w-24 h-56 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 shadow-xl rotate-[-12deg] p-2 flex flex-col gap-1.5 opacity-20 dark:opacity-10 hidden xl:flex">
-            <div className="bg-zinc-50 dark:bg-zinc-955 aspect-[4/3] rounded-md flex items-center justify-center">
-              <Star className="w-4 h-4 text-amber-400 fill-amber-350 dark:fill-transparent" />
+            <div className="bg-zinc-50 dark:bg-zinc-950 aspect-[4/3] rounded-md flex items-center justify-center">
+              <Star className="w-4 h-4 text-amber-400 fill-amber-400 dark:fill-transparent" />
             </div>
-            <div className="bg-zinc-50 dark:bg-zinc-955 aspect-[4/3] rounded-md flex items-center justify-center">
+            <div className="bg-zinc-50 dark:bg-zinc-950 aspect-[4/3] rounded-md flex items-center justify-center">
               <Camera className="w-4 h-4 text-blue-400" />
             </div>
-            <div className="bg-zinc-50 dark:bg-zinc-955 aspect-[4/3] rounded-md flex items-center justify-center">
-              <Heart className="w-4 h-4 text-pink-400 fill-pink-350 dark:fill-transparent" />
+            <div className="bg-zinc-50 dark:bg-zinc-950 aspect-[4/3] rounded-md flex items-center justify-center">
+              <Heart className="w-4 h-4 text-pink-400 fill-pink-400 dark:fill-transparent" />
             </div>
-            <div className="mt-auto text-center text-[6px] font-mono tracking-widest text-zinc-450 dark:text-zinc-500 uppercase font-bold">MEMORIES</div>
+            <div className="mt-auto text-center text-[6px] font-mono tracking-widest text-slate-400 dark:text-zinc-500 uppercase font-bold">MEMORIES</div>
           </div>
 
           <div className="absolute right-[5%] top-[25%] w-28 h-32 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 shadow-xl rotate-[15deg] p-2 flex flex-col opacity-20 dark:opacity-10 hidden xl:flex">
-            <div className="bg-zinc-50 dark:bg-zinc-955 w-full aspect-square rounded-md flex items-center justify-center">
+            <div className="bg-zinc-50 dark:bg-zinc-950 w-full aspect-square rounded-md flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-purple-400" />
             </div>
             <div className="mt-auto text-center text-[8px] font-serif italic text-zinc-400 dark:text-zinc-500">smile!</div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Calendar, MapPin, Loader2, ImagePlus, Hash, Coins, Tag, ImageIcon, Sparkles, Palette } from "lucide-react";
+import { X, Calendar, MapPin, Loader2, Hash, Tag, ImageIcon, Sparkles, Palette } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -29,12 +29,6 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
   const [eventName, setEventName] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [eventLocation, setEventLocation] = useState("");
-  const [pricePerSession, setPricePerSession] = useState(25000);
-  const [logoUrl, setLogoUrl] = useState("");
-  const [qrisUrl, setQrisUrl] = useState("");
-  const [bgTheme, setBgTheme] = useState("sunset");
-  const [showPayment, setShowPayment] = useState(true);
-  const [showSetup, setShowSetup] = useState(true);
   const [uiTemplateId, setUiTemplateId] = useState("");
   const { config, uiTemplates = [] } = usePhotoboothStore();
 
@@ -53,12 +47,6 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
         setEventName(initialData.name);
         setEventDate(initialData.date || "");
         setEventLocation(initialData.location || "");
-        setPricePerSession(initialData.price_per_session);
-        setLogoUrl(initialData.logo_url || "");
-        setQrisUrl(initialData.qris_url || "");
-        setBgTheme(initialData.bg_theme || "sunset");
-        setShowPayment(initialData.show_payment !== false);
-        setShowSetup(initialData.show_setup !== false);
         setUiTemplateId(initialData.ui_template_id || "");
         setAllowedPresets(initialData.allowed_presets || []);
         setAllowedFilters(initialData.allowed_filters || []);
@@ -69,12 +57,6 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
         setEventName("");
         setEventDate("");
         setEventLocation("");
-        setPricePerSession(25000);
-        setLogoUrl("");
-        setQrisUrl("");
-        setBgTheme("sunset");
-        setShowPayment(true);
-        setShowSetup(true);
         setUiTemplateId("");
         setAllowedPresets([]);
         setAllowedFilters([]);
@@ -84,35 +66,6 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
       setModalSearch("");
     }
   }, [isOpen, mode, initialData]);
-
-  const fileValidation = (file: File | undefined): boolean => {
-    if (!file) return false;
-    if (!file.type.startsWith("image/")) {
-      toast.error("Harap unggah file gambar.");
-      return false;
-    }
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error("Ukuran gambar maksimal 2MB.");
-      return false;
-    }
-    return true;
-  };
-
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!fileValidation(file)) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => setLogoUrl(ev.target?.result as string);
-    reader.readAsDataURL(file!);
-  };
-
-  const handleQrisUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!fileValidation(file)) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => setQrisUrl(ev.target?.result as string);
-    reader.readAsDataURL(file!);
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,15 +80,9 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
       name: eventName,
       date: eventDate,
       location: eventLocation,
-      price_per_session: pricePerSession,
-      logo_url: logoUrl,
-      qris_url: qrisUrl,
       allowed_presets: allowedPresets,
       allowed_filters: allowedFilters,
       allowed_stickers: allowedStickers,
-      bg_theme: bgTheme,
-      show_payment: showPayment,
-      show_setup: showSetup,
       ui_template_id: uiTemplateId || null,
     } as any);
   };
@@ -266,11 +213,11 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
                   <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Nama Event <span className="text-red-500">*</span></Label>
                   <div className="relative flex items-center">
                     <Tag className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
-                    <Input type="text" required value={eventName} onChange={(e) => { const val = e.target.value; setEventName(val); if (mode === "add") setEventId(slugify(val)); }} placeholder="contoh: Wedding Budi & Ani" className="pl-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-sans" />
+                    <Input type="text" required value={eventName} onChange={(e) => { const val = e.target.value; setEventName(val); setEventId(slugify(val)); }} placeholder="contoh: Wedding Budi & Ani" className="pl-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-sans" />
                   </div>
                 </div>
                 <div className="flex flex-col gap-2">
-                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">ID Event (Unique Slug)</Label>
+                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Slug</Label>
                   <div className="relative flex items-center">
                     <Hash className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
                     <Input type="text" required readOnly value={eventId} placeholder="(Otomatis)" className="pl-10 h-10 rounded-xl bg-zinc-50 dark:bg-zinc-900 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 text-sm font-mono lowercase text-zinc-500 cursor-not-allowed select-none" />
@@ -278,20 +225,11 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Tanggal Event</Label>
-                  <div className="relative flex items-center">
-                    <Calendar className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
-                    <Input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="pl-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-sans" />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Tarif Sesi (Rp) <span className="text-red-500">*</span></Label>
-                  <div className="relative flex items-center">
-                    <Coins className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
-                    <Input type="number" required min={0} value={pricePerSession} onChange={(e) => setPricePerSession(Number(e.target.value))} placeholder="25000" className="pl-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-mono" />
-                  </div>
+              <div className="flex flex-col gap-2">
+                <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Tanggal Event</Label>
+                <div className="relative flex items-center">
+                  <Calendar className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
+                  <Input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="pl-10 h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-sans" />
                 </div>
               </div>
 
@@ -325,113 +263,11 @@ export default function EventFormModal({ isOpen, mode, initialData, isSaving, on
                 </div>
                 {uiTemplateId && (
                   <p className="text-[9px] text-amber-500 font-medium leading-normal -mt-0.5">
-                    * Catatan: Karena Anda memilih template, pengaturan warna tema, alur, logo, dan QRIS di bawah ini otomatis diabaikan dan mengikuti template tersebut.
+                    * Catatan: Karena Anda memilih template, pengaturan warna tema di bawah ini otomatis diabaikan dan mengikuti template tersebut.
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-2">
-                <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs">Tema Halaman Operator</Label>
-                <div className="relative flex items-center">
-                  <Sparkles className="absolute left-3 w-4 h-4 text-zinc-400 pointer-events-none" />
-                  <select
-                    value={bgTheme}
-                    onChange={(e) => setBgTheme(e.target.value)}
-                    className="pl-10 pr-10 h-10 w-full rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200 dark:ring-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-500/50 text-sm font-sans cursor-pointer outline-none appearance-none"
-                  >
-                    <option value="sunset">Sunset Warm (Orange / Pink)</option>
-                    <option value="neon">Cyberpunk Neon (Magenta / Cyan)</option>
-                    <option value="luxury">Luxury Gold (Gold / Amber)</option>
-                    <option value="romantic">Romantic Rose (Red / Pink)</option>
-                    <option value="emerald">Fresh Emerald (Teal / Green)</option>
-                  </select>
-                  <div className="absolute right-3.5 pointer-events-none text-zinc-400 text-[10px]">
-                    ▼
-                  </div>
-                </div>
-              </div>
-
-              <div className="pb-2 border-b border-zinc-100 dark:border-zinc-800 mt-2">
-                <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">Alur Layanan / Halaman</h3>
-              </div>
-
-              <div className="flex flex-col gap-3 mt-1.5 bg-zinc-50/50 dark:bg-zinc-900/10 border border-zinc-150 dark:border-zinc-800/80 p-4 rounded-xl">
-                <label className="flex items-start gap-3 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showPayment}
-                    onChange={(e) => setShowPayment(e.target.checked)}
-                    className="rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer mt-0.5"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Tampilkan Halaman Pembayaran</span>
-                    <span className="text-[10px] text-zinc-450 dark:text-zinc-500 mt-0.5 leading-relaxed">Tampilkan QRIS / Tunai sebelum memotret. Nonaktifkan jika event gratis / prepaid.</span>
-                  </div>
-                </label>
-
-                <label className="flex items-start gap-3 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={showSetup}
-                    onChange={(e) => setShowSetup(e.target.checked)}
-                    className="rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 w-4 h-4 cursor-pointer mt-0.5"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">Tampilkan Halaman Pengaturan (Setup)</span>
-                    <span className="text-[10px] text-zinc-450 dark:text-zinc-500 mt-0.5 leading-relaxed">Berikan opsi memilih layout bingkai & filter sebelum mengaktifkan kamera.</span>
-                  </div>
-                </label>
-              </div>
-
-              <div className="pb-2 border-b border-zinc-100 dark:border-zinc-800 mt-2">
-                <h3 className="text-sm font-bold text-zinc-800 dark:text-zinc-200">Aset Berkas (Opsional)</h3>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="flex flex-col gap-2">
-                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs text-center">Logo Event</Label>
-                  {logoUrl ? (
-                    <div className="flex flex-col items-center p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative group">
-                      <Button type="button" variant="destructive" size="icon" onClick={() => setLogoUrl("")} className="absolute -top-2 -right-2 h-6 w-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border-none">
-                        <X className="w-3 h-3" />
-                      </Button>
-                      <div className="w-full aspect-square rounded-lg overflow-hidden flex items-center justify-center p-2 bg-white dark:bg-zinc-950 border border-zinc-150 dark:border-zinc-800">
-                        <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
-                      </div>
-                    </div>
-                  ) : (
-                    <label className="border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-blue-500 dark:hover:border-blue-500 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer bg-zinc-50/50 dark:bg-zinc-900/20 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all duration-200 text-center aspect-square group">
-                      <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
-                      <div className="p-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 group-hover:scale-110 transition-transform">
-                        <ImagePlus className="w-5 h-5 text-zinc-500 dark:text-zinc-400 group-hover:text-blue-500" />
-                      </div>
-                      <div><span className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-blue-500 transition-colors">Pilih Logo</span><span className="block text-[10px] text-zinc-400 dark:text-zinc-500 mt-1">Maks. 2MB</span></div>
-                    </label>
-                  )}
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <Label className="text-zinc-700 dark:text-zinc-300 font-semibold text-xs text-center">Barcode QRIS</Label>
-                  {qrisUrl ? (
-                    <div className="flex flex-col items-center p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 relative group">
-                      <Button type="button" variant="destructive" size="icon" onClick={() => setQrisUrl("")} className="absolute -top-2 -right-2 h-6 w-6 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer border-none">
-                        <X className="w-3 h-3" />
-                      </Button>
-                      <div className="w-full aspect-square rounded-lg overflow-hidden flex items-center justify-center p-2 bg-white dark:bg-zinc-950 border border-zinc-150 dark:border-zinc-800">
-                        <img src={qrisUrl} alt="QRIS" className="w-full h-full object-contain" />
-                      </div>
-                    </div>
-                  ) : (
-                    <label className="border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-blue-500 dark:hover:border-blue-500 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer bg-zinc-50/50 dark:bg-zinc-900/20 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all duration-200 text-center aspect-square group">
-                      <input type="file" accept="image/*" onChange={handleQrisUpload} className="hidden" />
-                      <div className="p-2 rounded-full bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 group-hover:scale-110 transition-transform">
-                        <ImagePlus className="w-5 h-5 text-zinc-500 dark:text-zinc-400 group-hover:text-blue-500" />
-                      </div>
-                      <div><span className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-blue-500 transition-colors">Pilih QRIS</span><span className="block text-[10px] text-zinc-400 dark:text-zinc-500 mt-1">Maks. 2MB</span></div>
-                    </label>
-                  )}
-                </div>
-              </div>
             </div>
 
             <div className="w-full md:w-[55%] flex flex-col border-t md:border-t-0 md:border-l border-zinc-200 dark:border-zinc-800 bg-zinc-50/30 dark:bg-zinc-900/10 overflow-hidden">

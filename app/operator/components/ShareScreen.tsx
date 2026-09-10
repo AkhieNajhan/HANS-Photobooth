@@ -487,13 +487,29 @@ export default function ShareScreen({
   const assets = useMemo((): AssetItem[] => {
     const list: AssetItem[] = [];
     
+    const getFormattedTime = () => {
+      const now = new Date();
+      const YYYY = now.getFullYear();
+      const MM = String(now.getMonth() + 1).padStart(2, "0");
+      const DD = String(now.getDate()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      return `${YYYY}${MM}${DD}_${hh}${mm}${ss}`;
+    };
+
+    const timeSuffix = getFormattedTime();
+    const cleanName = (customerName || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+    const cleanPhone = (customerPhone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+    const baseFilename = `${cleanName}-${cleanPhone}-${timeSuffix}`;
+    
     if (compiledStripUrl) {
       list.push({
         id: "strip",
         name: "Foto Strip Final",
         type: "strip",
         url: compiledStripUrl,
-        filename: `${config.eventName.replace(/\s+/g, "_")}_session_${currentSessionNum}_strip.png`,
+        filename: `${baseFilename}-strip.png`,
         thumbnail: compiledStripUrl,
       });
     }
@@ -504,7 +520,7 @@ export default function ShareScreen({
         name: `Foto Satuan ${idx + 1}`,
         type: "photo",
         url: photo,
-        filename: `${config.eventName.replace(/\s+/g, "_")}_session_${currentSessionNum}_photo_${idx + 1}.png`,
+        filename: `${baseFilename}-photo-${idx + 1}.png`,
         thumbnail: photo,
       });
     });
@@ -515,13 +531,13 @@ export default function ShareScreen({
         name: "Video Kumpulan Foto",
         type: "video",
         url: videoUrl,
-        filename: `${config.eventName.replace(/\s+/g, "_")}_session_${currentSessionNum}_video.${videoExtension}`,
+        filename: `${baseFilename}-video.${videoExtension}`,
         thumbnail: capturedPhotos[0] || null,
       });
     }
 
     return list;
-  }, [compiledStripUrl, capturedPhotos, videoUrl, videoExtension, config.eventName, currentSessionNum]);
+  }, [compiledStripUrl, capturedPhotos, videoUrl, videoExtension, customerName, customerPhone]);
 
   // Select all assets by default when they first load
   useEffect(() => {
@@ -594,8 +610,21 @@ export default function ShareScreen({
       const zipBlob = await zip.generateAsync({ type: "blob" });
       const zipUrl = URL.createObjectURL(zipBlob);
 
+      const timeSuffix = (() => {
+        const now = new Date();
+        const YYYY = now.getFullYear();
+        const MM = String(now.getMonth() + 1).padStart(2, "0");
+        const DD = String(now.getDate()).padStart(2, "0");
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        return `${YYYY}${MM}${DD}_${hh}${mm}${ss}`;
+      })();
+      const cleanName = (customerName || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+      const cleanPhone = (customerPhone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+
       const link = document.createElement("a");
-      link.download = `${config.eventName.replace(/\s+/g, "_")}_session_${currentSessionNum}_assets.zip`;
+      link.download = `${cleanName}-${cleanPhone}-${timeSuffix}-all-assets.zip`;
       link.href = zipUrl;
       link.click();
 

@@ -4,14 +4,12 @@ import { useState } from "react";
 import { 
   Calendar, 
   MapPin, 
-  DollarSign, 
   Image as ImageIcon, 
   Edit, 
   Trash2, 
   ExternalLink, 
   Copy, 
   Check, 
-  QrCode,
   Power,
   PowerOff
 } from "lucide-react";
@@ -76,11 +74,11 @@ export default function EventCard({ event, stats, onEdit, onDelete, onActivate, 
             ) : (
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                <span className="text-[11px] font-medium text-zinc-500">Nonaktif</span>
+                <span className="text-[11px] font-medium text-zinc-550">Nonaktif</span>
               </div>
             )}
             <span className="text-zinc-300 dark:text-zinc-700">•</span>
-            <span className="font-mono text-[11px] font-medium tracking-tight text-zinc-500">
+            <span className="font-mono text-[11px] font-medium tracking-tight text-zinc-555">
               {event.slug}
             </span>
           </div>
@@ -89,12 +87,6 @@ export default function EventCard({ event, stats, onEdit, onDelete, onActivate, 
             {event.name}
           </CardTitle>
         </div>
-
-        {event.logo_url && (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-zinc-100 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-            <img src={event.logo_url} alt="Logo" className="h-full w-full object-cover" />
-          </div>
-        )}
       </CardHeader>
 
       <CardContent className="flex flex-1 flex-col gap-5 p-5 pt-0">
@@ -105,33 +97,25 @@ export default function EventCard({ event, stats, onEdit, onDelete, onActivate, 
             value={event.date ? new Date(event.date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "-"} 
           />
           <InfoItem 
-            icon={<MapPin className="h-3.5 w-3.5" />} 
-            label="Lokasi" 
-            value={event.location || "-"} 
-            truncate 
-          />
-          <InfoItem 
-            icon={<DollarSign className="h-3.5 w-3.5" />} 
-            label="Tarif / Sesi" 
-            value={`Rp ${event.price_per_session.toLocaleString("id-ID")}`} 
-          />
-          <InfoItem 
             icon={<ImageIcon className="h-3.5 w-3.5" />} 
             label="Produksi" 
             value={`${stats.count} Sesi`} 
           />
+          <div className="col-span-2">
+            <InfoItem 
+              icon={<MapPin className="h-3.5 w-3.5" />} 
+              label="Lokasi" 
+              value={event.location || "-"} 
+              truncate 
+            />
+          </div>
         </div>
 
         <div className="flex flex-col gap-3 rounded-lg border border-zinc-100 bg-zinc-50/50 p-3 dark:border-zinc-800/50 dark:bg-zinc-900/20">
           <div className="flex items-center justify-between text-xs">
             <span className="font-medium text-zinc-500">Konfigurasi Aset</span>
-            {event.qris_url && (
-               <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400" title="QRIS Tersedia">
-                 <QrCode className="h-3.5 w-3.5" />
-               </div>
-            )}
           </div>
-          <div className="flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">
+          <div className="flex items-center gap-3 text-xs text-zinc-650 dark:text-zinc-400">
             <div className="flex items-center gap-1">
               <span className="font-semibold text-zinc-900 dark:text-zinc-200">{event.allowed_presets?.length || "Semua"}</span> Tpl
             </div>

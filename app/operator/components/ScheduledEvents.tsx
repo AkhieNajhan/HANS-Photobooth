@@ -1,6 +1,7 @@
 "use client";
 
 import { Camera, MapPin, Calendar, ArrowRight, Clock } from "lucide-react";
+import { usePhotoboothStore } from "@/app/hooks/usePhotoboothStore";
 
 export interface EventItem {
   id: string;
@@ -8,10 +9,10 @@ export interface EventItem {
   name: string;
   date: string | null;
   location: string | null;
-  price_per_session: number;
+  price_per_session?: number;
   logo_url: string | null;
   is_active: boolean;
-  bg_theme: string;
+  bg_theme?: string;
 }
 
 const THEME_ACCENTS: Record<string, string> = {
@@ -30,6 +31,8 @@ interface ScheduledEventsProps {
 }
 
 export default function ScheduledEvents({ events, loadingEvents, onSelectEvent }: ScheduledEventsProps) {
+  const { config } = usePhotoboothStore();
+
   return (
     <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-10 flex flex-col gap-8">
       {/* Page Header */}
@@ -49,7 +52,7 @@ export default function ScheduledEvents({ events, loadingEvents, onSelectEvent }
       ) : events.length === 0 ? (
         <div className="w-full border border-dashed border-zinc-300 dark:border-zinc-800 rounded-2xl p-12 flex flex-col items-center justify-center text-center gap-4 bg-zinc-100/50 dark:bg-zinc-900/20">
           <div className="w-12 h-12 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center text-zinc-550 dark:text-zinc-400">
-            <Calendar className="w-5 h-5" />
+            <Camera className="w-5 h-5" />
           </div>
           <div className="flex flex-col gap-1">
             <h3 className="font-medium text-zinc-900 dark:text-zinc-100 text-sm">Belum Ada Event</h3>
@@ -61,7 +64,7 @@ export default function ScheduledEvents({ events, loadingEvents, onSelectEvent }
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {events.map((event) => {
-            const themeName = event.bg_theme || "default";
+            const themeName = config.bgTheme || "default";
             const accentClass = THEME_ACCENTS[themeName] || THEME_ACCENTS.default;
             
             return (
@@ -123,7 +126,7 @@ export default function ScheduledEvents({ events, loadingEvents, onSelectEvent }
                   <div className="flex flex-col">
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-500 font-medium">Tarif per sesi</span>
                     <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      Rp {event.price_per_session.toLocaleString("id-ID")}
+                      Rp {(event.price_per_session ?? config.pricePerSession ?? 25000).toLocaleString("id-ID")}
                     </span>
                   </div>
                   

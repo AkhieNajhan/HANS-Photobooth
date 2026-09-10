@@ -32,6 +32,8 @@ export default function ConfigTab({ config, updateConfig }: ConfigTabProps) {
   const [isPairingUsb, setIsPairingUsb] = useState(false);
   const [systemPrinters, setSystemPrinters] = useState<string[]>([]);
   const [isAgentOnline, setIsAgentOnline] = useState(false);
+  const [cameraSourceType, setCameraSourceType] = useState<"webcam" | "dslr">("webcam");
+  const [dslrCaptureUrl, setDslrCaptureUrl] = useState("http://localhost:5001/capture");
 
   // States for Supabase Storage check
   const [bucketStatus, setBucketStatus] = useState<Record<string, boolean>>({
@@ -67,6 +69,8 @@ export default function ConfigTab({ config, updateConfig }: ConfigTabProps) {
         config.printerConnectionType === "browser" ? "usb" : (config.printerConnectionType || "usb")
       );
       setBluetoothDeviceName(config.bluetoothDeviceName || "");
+      setCameraSourceType(config.cameraSourceType || "webcam");
+      setDslrCaptureUrl(config.dslrCaptureUrl || "http://localhost:5001/capture");
     }
   }, [config]);
 
@@ -386,7 +390,6 @@ export default function ConfigTab({ config, updateConfig }: ConfigTabProps) {
     e.preventDefault();
     if (isSaving) return;
 
-    setIsSaving(true);
     const success = await updateConfig({
       logoUrl,
       eventName,
@@ -398,6 +401,8 @@ export default function ConfigTab({ config, updateConfig }: ConfigTabProps) {
       cameraResolution,
       printerConnectionType,
       bluetoothDeviceName,
+      cameraSourceType,
+      dslrCaptureUrl,
     });
     setIsSaving(false);
 
@@ -675,48 +680,100 @@ $$ language plpgsql;`;
             </CardHeader>
             <CardContent className="pt-5 flex flex-col gap-4 flex-1">
               
-              {/* Pilihan Perangkat Kamera */}
+              {/* Jenis Input Kamera */}
               <div className="flex flex-col gap-1.5">
-                <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Pilih Kamera Utama</Label>
-                <div className="relative flex items-center">
-                  <Camera className="absolute left-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />
-                  <select
-                    value={cameraDeviceId}
-                    onChange={(e) => setCameraDeviceId(e.target.value)}
-                    className="pl-10 pr-10 h-10 w-full rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/80 focus-visible:ring-2 focus-visible:ring-zinc-400 shadow-sm text-xs cursor-pointer outline-none appearance-none"
-                  >
-                    <option value="default">Kamera Default Sistem</option>
-                    {cameras.map((device) => (
-                      <option key={device.deviceId} value={device.deviceId}>
-                        {device.label || `Camera (${device.deviceId.slice(0, 5)}...)`}
-                      </option>
-                    ))}
-                  </select>
-                  <div className="absolute right-3.5 pointer-events-none text-zinc-450 text-[10px]">
-                    ▼
-                  </div>
+                <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Sumber Input Kamera</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { id: "webcam", label: "Webcam USB" },
+                    { id: "dslr", label: "DSLR / Mirrorless" },
+                  ].map((type) => {
+                    const isSelected = cameraSourceType === type.id;
+                    return (
+                      <button
+                        key={type.id}
+                        type="button"
+                        onClick={() => setCameraSourceType(type.id as "webcam" | "dslr")}
+                        className={`flex items-center justify-center p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition-all select-none ${
+                          isSelected
+                            ? "bg-zinc-900 border-zinc-900 text-white dark:bg-zinc-100 dark:border-zinc-100 dark:text-zinc-900 shadow-sm"
+                            : "bg-white border-zinc-200 text-zinc-650 hover:bg-zinc-50 dark:bg-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                        }`}
+                      >
+                        {type.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Resolusi Capture Kamera */}
-              <div className="flex flex-col gap-1.5">
-                <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Resolusi Kamera</Label>
-                <div className="relative flex items-center">
-                  <span className="absolute left-3.5 text-xs text-zinc-400 dark:text-zinc-500 font-medium font-mono select-none">RES</span>
-                  <select
-                    value={cameraResolution}
-                    onChange={(e) => setCameraResolution(e.target.value)}
-                    className="pl-12 pr-10 h-10 w-full rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/80 focus-visible:ring-2 focus-visible:ring-zinc-400 shadow-sm text-xs cursor-pointer outline-none appearance-none"
-                  >
-                    <option value="720p">1280 x 720 (720p HD)</option>
-                    <option value="1080p">1920 x 1080 (1080p Full HD)</option>
-                    <option value="4k">3840 x 2160 (4K Ultra HD)</option>
-                  </select>
-                  <div className="absolute right-3.5 pointer-events-none text-zinc-455 text-[10px]">
-                    ▼
+              {cameraSourceType === "webcam" ? (
+                <>
+                  {/* Pilihan Perangkat Kamera */}
+                  <div className="flex flex-col gap-1.5 animate-fade-in duration-150">
+                    <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Pilih Kamera Utama</Label>
+                    <div className="relative flex items-center">
+                      <Camera className="absolute left-3.5 w-4 h-4 text-zinc-400 pointer-events-none" />
+                      <select
+                        value={cameraDeviceId}
+                        onChange={(e) => setCameraDeviceId(e.target.value)}
+                        className="pl-10 pr-10 h-10 w-full rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/80 focus-visible:ring-2 focus-visible:ring-zinc-400 shadow-sm text-xs cursor-pointer outline-none appearance-none"
+                      >
+                        <option value="default">Kamera Default Sistem</option>
+                        {cameras.map((device) => (
+                          <option key={device.deviceId} value={device.deviceId}>
+                            {device.label || `Camera (${device.deviceId.slice(0, 5)}...)`}
+                          </option>
+                        ))}
+                      </select>
+                      <div className="absolute right-3.5 pointer-events-none text-zinc-455 text-[10px]">
+                        ▼
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Resolusi Capture Kamera */}
+                  <div className="flex flex-col gap-1.5 animate-fade-in duration-150">
+                    <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Resolusi Kamera</Label>
+                    <div className="relative flex items-center">
+                      <span className="absolute left-3.5 text-xs text-zinc-400 dark:text-zinc-500 font-medium font-mono select-none">RES</span>
+                      <select
+                        value={cameraResolution}
+                        onChange={(e) => setCameraResolution(e.target.value)}
+                        className="pl-12 pr-10 h-10 w-full rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/80 focus-visible:ring-2 focus-visible:ring-zinc-400 shadow-sm text-xs cursor-pointer outline-none appearance-none"
+                      >
+                        <option value="720p">1280 x 720 (720p HD)</option>
+                        <option value="1080p">1920 x 1080 (1080p Full HD)</option>
+                        <option value="4k">3840 x 2160 (4K Ultra HD)</option>
+                      </select>
+                      <div className="absolute right-3.5 pointer-events-none text-zinc-455 text-[10px]">
+                        ▼
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                /* DSLR Configuration */
+                <div className="flex flex-col gap-3 animate-fade-in duration-150">
+                  <div className="flex flex-col gap-1.5">
+                    <Label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Endpoint API Capture DSLR</Label>
+                    <Input
+                      type="url"
+                      required={cameraSourceType === "dslr"}
+                      value={dslrCaptureUrl}
+                      onChange={(e) => setDslrCaptureUrl(e.target.value)}
+                      placeholder="Contoh: http://localhost:5001/capture"
+                      className="h-10 rounded-xl bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/80 focus-visible:ring-2 focus-visible:ring-zinc-400 shadow-sm text-xs"
+                    />
+                  </div>
+                  <div className="p-3 bg-blue-50/50 dark:bg-blue-950/20 border border-blue-100/50 dark:border-blue-900/30 rounded-xl flex gap-2.5 items-start">
+                    <Info className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
+                    <p className="text-[10px] text-zinc-550 dark:text-zinc-400 leading-normal">
+                      Gunakan utilitas pihak ketiga lokal seperti <strong>gphoto2</strong> atau <strong>digiCamControl</strong> di komputer server lokal Anda untuk menjepret foto melalui USB, dan hubungkan dengan endpoint API di atas. Jika endpoint gagal merespons, sistem akan otomatis melakukan *fallback* menggunakan webcam utama sebagai cadangan.
+                    </p>
                   </div>
                 </div>
-              </div>
+              )}
 
             </CardContent>
           </Card>

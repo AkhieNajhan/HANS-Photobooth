@@ -423,7 +423,8 @@ export default function StartScreen({
   selectedComponent,
   showGuides = true,
 }: StartScreenProps) {
-  const canStart = customerName.trim() !== "" && customerPhone.trim() !== "";
+  const isPhoneValid = customerPhone.trim().length >= 1;
+  const canStart = customerName.trim() !== "" && isPhoneValid;
   const [showError, setShowError] = useState(false);
 
   // Manage sessionsCount text input state locally to allow smooth backspacing/typing
@@ -508,7 +509,7 @@ export default function StartScreen({
 
   const getInputBgClass = (style?: string) => {
     switch (style) {
-      case "tinted": return "bg-zinc-50 dark:bg-zinc-900/40";
+      case "tinted": return "bg-slate-100/90 dark:bg-zinc-900/60";
       case "transparent": return "bg-transparent";
       case "white":
       default:
@@ -578,14 +579,14 @@ export default function StartScreen({
   const getCardStyleClasses = (style?: string) => {
     switch (style) {
       case "glass":
-        return "bg-white/25 dark:bg-white/[0.04] backdrop-blur-xl border border-white/25 dark:border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-3xl before:absolute before:inset-1.5 before:rounded-[20px] before:border before:border-white/10 dark:before:border-white/5 before:pointer-events-none ring-1 ring-white/10";
+        return "bg-white/80 dark:bg-slate-950/60 backdrop-blur-2xl border border-white/80 dark:border-white/10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-3xl ring-1 ring-slate-200/60 dark:ring-white/10 text-slate-900 dark:text-zinc-100";
       case "frameless":
-        return "bg-[#fdfbf7]/85 dark:bg-[#161513]/85 backdrop-blur-md border border-amber-700/20 shadow-[0_12px_40px_rgba(180,83,9,0.08)] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-3xl before:absolute before:inset-1 before:rounded-[22px] before:border-2 before:border-double before:border-amber-700/15 before:pointer-events-none";
+        return "bg-[#fdfbf7]/95 dark:bg-[#161513]/95 backdrop-blur-md border border-amber-800/20 dark:border-amber-500/20 shadow-[0_12px_40px_rgba(180,83,9,0.12)] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-3xl before:absolute before:inset-1 before:rounded-[22px] before:border-2 before:border-double before:border-amber-800/20 dark:before:border-amber-500/20 before:pointer-events-none text-amber-950 dark:text-amber-100";
       case "neobrutalist":
-        return "bg-[#FFF6E9] dark:bg-zinc-900 border-4 border-black dark:border-white shadow-[8px_8px_0px_0px_#000000] dark:shadow-[8px_8px_0px_0px_#ffffff] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-none";
+        return "bg-[#FFF6E9] dark:bg-zinc-900 border-4 border-black dark:border-white shadow-[8px_8px_0px_0px_#000000] dark:shadow-[8px_8px_0px_0px_#ffffff] p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all rounded-none text-black dark:text-white";
       case "classic":
       default:
-        return `bg-white/80 dark:bg-zinc-955/75 backdrop-blur-2xl border border-zinc-200/40 dark:border-zinc-800/40 p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all ${
+        return `bg-white/95 dark:bg-zinc-900/90 backdrop-blur-2xl border border-slate-200/80 dark:border-zinc-800/80 p-8 flex flex-col gap-6 relative animate-fade-in duration-300 transition-all text-slate-900 dark:text-zinc-100 ${
           getBorderRadiusClass(customization?.cardBorderRadius)
         } ${
           getShadowClass(customization?.cardShadow)
@@ -599,14 +600,14 @@ export default function StartScreen({
                         "p-5 gap-4";
     switch (style) {
       case "glass":
-        return `w-full text-left bg-white/15 dark:bg-black/20 backdrop-blur-lg border border-white/15 dark:border-white/5 flex flex-col transition-all duration-300 hover:border-white/35 dark:hover:border-white/15 hover:bg-white/20 dark:hover:bg-black/25 relative group rounded-2xl ${basePadding} shadow-sm`;
+        return `w-full text-left bg-white/60 dark:bg-black/30 backdrop-blur-lg border border-slate-200/60 dark:border-white/10 flex flex-col transition-all duration-300 hover:border-slate-300 dark:hover:border-white/20 relative group rounded-2xl ${basePadding} shadow-sm`;
       case "frameless":
-        return `w-full text-left bg-[#fcf9f2]/60 dark:bg-stone-900/40 backdrop-blur-sm border border-amber-700/10 flex flex-col transition-all duration-200 relative group p-6 gap-4 rounded-2xl`;
+        return `w-full text-left bg-[#fcf9f2]/90 dark:bg-stone-900/60 backdrop-blur-sm border border-amber-800/20 dark:border-amber-500/20 flex flex-col transition-all duration-200 relative group p-6 gap-4 rounded-2xl`;
       case "neobrutalist":
         return `w-full text-left bg-white dark:bg-zinc-800 border-4 border-black dark:border-white shadow-[6px_6px_0px_0px_#000000] dark:shadow-[6px_6px_0px_0px_#ffffff] flex flex-col transition-all duration-200 relative group rounded-none ${basePadding}`;
       case "classic":
       default:
-        return `w-full text-left bg-zinc-50/40 dark:bg-zinc-955/45 backdrop-blur-md border border-zinc-200/30 dark:border-zinc-800/40 flex flex-col transition-all duration-200 relative group ${basePadding} ${
+        return `w-full text-left bg-slate-50/80 dark:bg-zinc-950/60 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/60 flex flex-col transition-all duration-200 relative group ${basePadding} ${
           customization?.cardBorderRadius === "none" ? "rounded-none" :
           customization?.cardBorderRadius === "sm" ? "rounded-sm" :
           customization?.cardBorderRadius === "md" ? "rounded-md" :
@@ -619,27 +620,27 @@ export default function StartScreen({
 
   const getInputClasses = (style?: string, hasError?: boolean) => {
     const errorBorder = hasError 
-      ? "border-red-400 dark:border-red-500/50 focus:border-red-400 focus:ring-red-400/10" 
+      ? "border-rose-500 dark:border-rose-500 focus:border-rose-500 focus:ring-rose-500/20" 
       : "";
     
     switch (style) {
       case "glass":
         return `border ${
-          errorBorder || "border-white/20 dark:border-white/10 focus:border-white/50 dark:focus:border-white/25 focus:ring-amber-500/10 text-zinc-900 dark:text-zinc-100"
-        } bg-white/10 dark:bg-black/40 text-xs py-3 pr-3 pl-10.5 rounded-xl w-full focus:outline-none focus:ring-2 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500/70 backdrop-blur-sm shadow-inner`;
+          errorBorder || "border-slate-200/80 dark:border-white/15 focus:border-indigo-500 dark:focus:border-amber-400 focus:ring-4 focus:ring-indigo-500/10 text-slate-900 dark:text-zinc-100"
+        } bg-white/90 dark:bg-black/50 text-xs py-3 pr-3 pl-10.5 rounded-xl w-full focus:outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-zinc-500 shadow-sm`;
       case "frameless":
-        return `border-b ${
-          errorBorder || "border-b-amber-700/35 focus:border-b-amber-600 text-amber-900 dark:text-[#f3efe8]"
-        } border-t-0 border-x-0 bg-transparent rounded-none text-xs py-3 pr-3 pl-8 w-full focus:outline-none transition-all placeholder:text-stone-400 dark:placeholder:text-stone-500 font-serif italic`;
+        return `border-b-2 ${
+          errorBorder || "border-b-amber-800/40 dark:border-b-amber-500/50 focus:border-b-amber-700 dark:focus:border-b-amber-400 text-amber-950 dark:text-amber-100"
+        } border-t-0 border-x-0 bg-transparent rounded-none text-xs py-3 pr-3 pl-8 w-full focus:outline-none transition-all placeholder:text-amber-900/40 dark:placeholder:text-stone-500 font-serif italic`;
       case "neobrutalist":
         return `border-4 ${
           errorBorder || "border-black dark:border-white focus:ring-0 focus:translate-x-[1px] focus:translate-y-[1px]"
-        } bg-white dark:bg-zinc-850 text-black dark:text-white font-bold text-xs py-3 pr-3 pl-10.5 rounded-none w-full focus:outline-none transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-550 shadow-[3px_3px_0px_0px_#000000] dark:shadow-[3px_3px_0px_0px_#ffffff]`;
+        } bg-white dark:bg-zinc-800 text-black dark:text-white font-bold text-xs py-3 pr-3 pl-10.5 rounded-none w-full focus:outline-none transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500 shadow-[3px_3px_0px_0px_#000000] dark:shadow-[3px_3px_0px_0px_#ffffff]`;
       case "classic":
       default:
         return `border ${
-          errorBorder || "border-zinc-200 dark:border-zinc-800 focus:border-zinc-950 dark:focus:border-zinc-100 focus:ring-zinc-900/5 dark:focus:ring-zinc-100/5 text-zinc-800 dark:text-zinc-200"
-        } ${getInputBgClass(customization?.inputBgStyle)} text-xs py-3 pr-3 pl-10.5 rounded-xl w-full focus:outline-none focus:ring-2 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-600`;
+          errorBorder || "border-slate-200 dark:border-zinc-800 focus:border-indigo-600 dark:focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 text-slate-900 dark:text-zinc-100"
+        } ${getInputBgClass(customization?.inputBgStyle)} text-xs py-3 pr-3 pl-10.5 rounded-xl w-full focus:outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-zinc-500 shadow-sm`;
     }
   };
 
@@ -652,32 +653,46 @@ export default function StartScreen({
     
     switch (style) {
       case "glass":
-        return `group w-full font-extrabold transition-all duration-300 tracking-wider uppercase flex items-center justify-center gap-2 border border-white/20 shadow-md ${baseSize} ${
+        return `group w-full font-extrabold transition-all duration-300 tracking-wider uppercase flex items-center justify-center gap-2 border border-white/30 dark:border-white/20 shadow-md ${baseSize} ${
           (onEditField || canStart)
-            ? "bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-600 hover:via-yellow-500 hover:to-amber-600 text-zinc-950 shadow-[0_4px_20px_-2px_rgba(245,158,11,0.35)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-            : "bg-white/5 text-white/30 cursor-not-allowed opacity-60"
+            ? "bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 shadow-[0_4px_20px_-2px_rgba(245,158,11,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            : "bg-slate-200 dark:bg-white/10 text-slate-400 dark:text-white/40 cursor-not-allowed opacity-70"
         } rounded-full`;
       case "frameless":
         return `group w-full font-serif font-bold transition-all duration-300 tracking-widest uppercase flex items-center justify-center gap-2 ${baseSize} ${
           (onEditField || canStart)
-            ? "bg-gradient-to-r from-amber-700 via-rose-700 to-amber-700 hover:from-amber-600 hover:via-rose-600 hover:to-amber-600 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-            : "bg-stone-100 dark:bg-stone-900 text-stone-400 border border-stone-200/50 cursor-not-allowed opacity-60"
+            ? "bg-gradient-to-r from-amber-800 via-rose-800 to-amber-800 hover:from-amber-700 hover:via-rose-700 hover:to-amber-700 text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            : "bg-stone-200 dark:bg-stone-800 text-stone-400 dark:text-stone-500 border border-stone-300/50 dark:border-stone-700/50 cursor-not-allowed opacity-70"
         } rounded-full`;
       case "neobrutalist":
         return `group w-full font-black transition-all duration-100 tracking-wider uppercase flex items-center justify-center gap-2 ${baseSize} ${
           (onEditField || canStart)
             ? "hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_#000000] dark:hover:shadow-[2px_2px_0px_0px_#ffffff] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none cursor-pointer"
-            : "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-655 border-2 border-black cursor-not-allowed opacity-60 animate-none"
+            : "bg-zinc-200 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 border-2 border-black dark:border-white cursor-not-allowed opacity-70"
         }`;
       case "classic":
       default:
-        return `group w-full font-bold transition-all duration-300 tracking-wider uppercase flex items-center justify-center gap-2 border-none shadow-sm ${baseSize} ${
+        return `group w-full font-bold transition-all duration-300 tracking-wider uppercase flex items-center justify-center gap-2 border-none shadow-md ${baseSize} ${
           (onEditField || canStart) && customization?.primaryColor
             ? "hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             : onEditField || canStart 
-              ? "bg-zinc-950 hover:bg-zinc-855 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-955 cursor-pointer hover:-translate-y-0.5 active:translate-y-0" 
-              : "bg-zinc-100 dark:bg-zinc-900 text-zinc-400 dark:text-zinc-655 border border-zinc-200/50 dark:border-zinc-850 cursor-not-allowed opacity-60"
+              ? "bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-955 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-slate-900/10 dark:shadow-white/10" 
+              : "bg-slate-200 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 border border-slate-300/50 dark:border-zinc-700/50 cursor-not-allowed opacity-70"
         }`;
+    }
+  };
+
+  const getCustomCardClasses = (style?: string) => {
+    switch (style) {
+      case "glass":
+        return "bg-white/70 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-zinc-100 shadow-sm";
+      case "frameless":
+        return "bg-[#fcf9f2]/95 dark:bg-stone-900/95 backdrop-blur-sm border border-amber-800/20 dark:border-amber-500/20 text-amber-950 dark:text-amber-100 shadow-sm";
+      case "neobrutalist":
+        return "bg-white dark:bg-zinc-800 border-4 border-black dark:border-white text-black dark:text-white shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#ffffff]";
+      case "classic":
+      default:
+        return "bg-slate-50/90 dark:bg-zinc-900/90 backdrop-blur-md border border-slate-200/80 dark:border-zinc-800/80 text-slate-900 dark:text-zinc-100 shadow-sm";
     }
   };
 
@@ -1106,7 +1121,7 @@ export default function StartScreen({
             }`}
             style={customization?.primaryColor && customization?.cardStyle !== "neobrutalist" && customization?.cardStyle !== "frameless" ? { borderColor: `${customization.primaryColor}30` } : undefined}
           >
-            <span className="text-[9px] text-zinc-400 dark:text-zinc-550 font-bold block tracking-widest uppercase flex items-center gap-1.5 select-none w-full">
+            <span className="text-[9px] text-slate-500 dark:text-zinc-400 font-bold block tracking-widest uppercase flex items-center gap-1.5 select-none w-full">
               <User className="w-3.5 h-3.5" strokeWidth={2} style={customization?.primaryColor ? { color: customization.primaryColor } : undefined} />
               {onEditField && onChangeCustomization ? (
                 <input
@@ -1114,7 +1129,7 @@ export default function StartScreen({
                   value={customization?.visitorFormLabel ?? "DATA PENGUNJUNG"}
                   onChange={(e) => onChangeCustomization("visitorFormLabel", e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-transparent border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[9px] font-bold text-zinc-400 dark:text-zinc-550 tracking-widest uppercase w-full max-w-[200px]"
+                  className="bg-transparent border border-dashed border-slate-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[9px] font-bold text-slate-500 dark:text-zinc-400 tracking-widest uppercase w-full max-w-[200px]"
                   placeholder="DATA PENGUNJUNG..."
                 />
               ) : (
@@ -1131,9 +1146,9 @@ export default function StartScreen({
                 {onChangeCustomization && (
                   <div 
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-zinc-950/90 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-zinc-850 z-35 backdrop-blur-md"
+                    className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-950/95 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-slate-700 dark:border-zinc-800 z-35 backdrop-blur-md"
                   >
-                    <span className="text-zinc-450 mr-0.5 text-[8px]">Padding:</span>
+                    <span className="text-slate-400 dark:text-zinc-400 mr-0.5 text-[8px]">Padding:</span>
                     {(["sm", "md", "lg"] as const).map((sz) => (
                       <button
                         key={sz}
@@ -1145,20 +1160,20 @@ export default function StartScreen({
                         className={`px-1.5 py-0.5 rounded uppercase text-[7px] font-bold ${
                           (customization?.formCardPadding || "md") === sz 
                             ? "bg-blue-600 text-white shadow-sm" 
-                            : "text-zinc-400 hover:text-zinc-202 hover:bg-zinc-800"
+                            : "text-slate-300 dark:text-zinc-400 hover:text-white hover:bg-slate-800 dark:hover:bg-zinc-800"
                         }`}
                       >
                         {sz === "sm" ? "Ringkas" : sz === "md" ? "Standar" : "Longgar"}
                       </button>
                     ))}
-                    <div className="w-[1px] h-3 bg-zinc-800 mx-1" />
+                    <div className="w-[1px] h-3 bg-slate-700 dark:bg-zinc-800 mx-1" />
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onChangeCustomization("hideFormRegistrasi", "true" as any);
                       }}
-                      className="p-1 rounded text-red-405 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                      className="p-1 rounded text-rose-400 hover:text-rose-300 hover:bg-rose-500/20 transition-colors"
                       title="Hapus Form Registrasi"
                     >
                       <Trash2 className="w-3 h-3" />
@@ -1170,14 +1185,14 @@ export default function StartScreen({
           
           {/* Nama Panggilan */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] text-zinc-655 dark:text-zinc-400 font-bold uppercase tracking-wider select-none flex items-center justify-between">
+            <label className="text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider select-none flex items-center justify-between">
               {onEditField && onChangeCustomization ? (
                 <input
                   type="text"
                   value={customization?.customerNameLabel ?? "Nama Panggilan"}
                   onChange={(e) => onChangeCustomization("customerNameLabel", e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-transparent border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-zinc-650 dark:text-zinc-400 font-bold uppercase tracking-wider w-full max-w-[200px]"
+                  className="bg-transparent border border-dashed border-slate-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider w-full max-w-[200px]"
                   placeholder="Nama Panggilan..."
                 />
               ) : (
@@ -1186,7 +1201,7 @@ export default function StartScreen({
             </label>
             <div className="relative flex items-center">
               <User 
-                className={`w-4 h-4 text-zinc-400 dark:text-zinc-550 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
+                className={`w-4 h-4 text-slate-400 dark:text-zinc-500 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
                 style={customization?.primaryColor ? { color: customization.primaryColor } : undefined} 
                 strokeWidth={1.5} 
               />
@@ -1204,18 +1219,23 @@ export default function StartScreen({
                 }
               />
             </div>
+            {showError && customerName.trim() === "" && (
+              <span className="text-[10px] font-semibold text-rose-500 dark:text-rose-400 flex items-center gap-1 mt-0.5 animate-fade-in">
+                <span>⚠️ Nama panggilan wajib diisi</span>
+              </span>
+            )}
           </div>
 
           {/* Nomor WhatsApp */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] text-zinc-655 dark:text-zinc-400 font-bold uppercase tracking-wider select-none flex items-center justify-between">
+            <label className="text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider select-none flex items-center justify-between">
               {onEditField && onChangeCustomization ? (
                 <input
                   type="text"
                   value={customization?.customerPhoneLabel ?? "Nomor WhatsApp"}
                   onChange={(e) => onChangeCustomization("customerPhoneLabel", e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-transparent border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-zinc-650 dark:text-zinc-400 font-bold uppercase tracking-wider w-full max-w-[200px]"
+                  className="bg-transparent border border-dashed border-slate-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider w-full max-w-[200px]"
                   placeholder="Nomor WhatsApp..."
                 />
               ) : (
@@ -1224,48 +1244,73 @@ export default function StartScreen({
             </label>
             <div className="relative flex items-center">
               <Phone 
-                className={`w-4 h-4 text-zinc-400 dark:text-zinc-550 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
+                className={`w-4 h-4 text-slate-400 dark:text-zinc-500 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
                 style={customization?.primaryColor ? { color: customization.primaryColor } : undefined} 
                 strokeWidth={1.5} 
               />
               <input
-                type="tel"
+                type="text"
                 required
                 value={customerPhone}
-                onChange={(e) => {
-                  const numericValue = e.target.value.replace(/[^0-9]/g, '');
-                  setCustomerPhone(numericValue);
-                }}
+                onChange={(e) => setCustomerPhone(e.target.value)}
                 placeholder="Contoh: 081234567890"
-                className={getInputClasses(customization?.cardStyle, showError && customerPhone.trim() === "")}
+                className={getInputClasses(customization?.cardStyle, showError && !isPhoneValid)}
                 style={
-                  customization?.primaryColor && !(showError && customerPhone.trim() === "") && customization?.cardStyle !== "neobrutalist" && customization?.cardStyle !== "frameless"
+                  customization?.primaryColor && !(showError && !isPhoneValid) && customization?.cardStyle !== "neobrutalist" && customization?.cardStyle !== "frameless"
                     ? { borderColor: `${customization.primaryColor}30` }
                     : undefined
                 }
               />
             </div>
+            {showError && !isPhoneValid && (
+              <span className="text-[10px] font-semibold text-rose-500 dark:text-rose-400 flex items-center gap-1 mt-0.5 animate-fade-in">
+                <span>⚠️ {customization?.customerPhoneLabel || "Nomor WhatsApp"} wajib diisi</span>
+              </span>
+            )}
           </div>
 
           {/* Jumlah Sesi */}
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] text-zinc-655 dark:text-zinc-400 font-bold uppercase tracking-wider select-none flex items-center justify-between">
+            <label className="text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider select-none flex items-center justify-between">
               {onEditField && onChangeCustomization ? (
                 <input
                   type="text"
                   value={customization?.sessionsCountLabel ?? "Jumlah Sesi Foto"}
                   onChange={(e) => onChangeCustomization("sessionsCountLabel", e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-transparent border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-zinc-650 dark:text-zinc-400 font-bold uppercase tracking-wider w-full max-w-[200px]"
+                  className="bg-transparent border border-dashed border-slate-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[10px] text-slate-700 dark:text-zinc-300 font-bold uppercase tracking-wider w-full max-w-[200px]"
                   placeholder="Jumlah Sesi Foto..."
                 />
               ) : (
                 <span>{customization?.sessionsCountLabel || "Jumlah Sesi Foto"}</span>
               )}
             </label>
+            
+            {/* Quick Session Count Preset Chips */}
+            <div className="flex items-center gap-1.5 mb-1">
+              {[1, 2, 3, 4].map((num) => (
+                <button
+                  key={num}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLocalSessions(String(num));
+                    setSessionsCount(num);
+                  }}
+                  className={`flex-1 py-1.5 text-[11px] font-bold rounded-lg border transition-all ${
+                    Number(localSessions) === num
+                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white shadow-sm"
+                      : "bg-white dark:bg-zinc-900/70 border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  {num} Sesi
+                </button>
+              ))}
+            </div>
+
             <div className="relative flex items-center">
               <Layers 
-                className={`w-4 h-4 text-zinc-400 dark:text-zinc-555 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
+                className={`w-4 h-4 text-slate-400 dark:text-zinc-500 absolute ${getIconLeftClass(customization?.cardStyle)} pointer-events-none transition-colors`} 
                 style={customization?.primaryColor ? { color: customization.primaryColor } : undefined} 
                 strokeWidth={1.5} 
               />
@@ -1301,7 +1346,7 @@ export default function StartScreen({
                     }
                   }
                 }}
-                placeholder="1"
+                placeholder="Custom misal 5..."
                 className={getInputClasses(customization?.cardStyle, false)}
                 style={
                   customization?.primaryColor && customization?.cardStyle !== "neobrutalist" && customization?.cardStyle !== "frameless"
@@ -1316,7 +1361,7 @@ export default function StartScreen({
       ) : onEditField ? (
         <div 
           onClick={() => onChangeCustomization?.("hideFormRegistrasi", "false" as any)}
-          className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-zinc-400 dark:text-zinc-555 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
+          className="border border-dashed border-slate-300 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-slate-400 dark:text-zinc-500 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Formulir Registrasi Tersembunyi (Klik untuk menampilkan kembali)</span>
@@ -1344,17 +1389,21 @@ export default function StartScreen({
         >
           <div 
             onClick={() => onEditField?.("customCard")}
-            className={`w-full text-left bg-zinc-50/40 dark:bg-zinc-955/45 backdrop-blur-md border border-zinc-200/30 dark:border-zinc-800/40 p-5 flex flex-col gap-2.5 transition-all duration-200 relative group ${
+            className={`w-full text-left p-5 flex flex-col gap-2.5 transition-all duration-200 relative group ${getCustomCardClasses(customization?.cardStyle)} ${
               getBorderRadiusClass(customization?.cardBorderRadius)
             } ${
               onEditField 
                 ? "cursor-pointer" 
                 : ""
             }`}
-            style={customization?.primaryColor ? { borderColor: `${customization.primaryColor}30` } : undefined}
+            style={customization?.primaryColor && customization?.cardStyle !== "neobrutalist" && customization?.cardStyle !== "frameless" ? { borderColor: `${customization.primaryColor}30` } : undefined}
           >
             <div className="flex items-center justify-between w-full">
-              <h4 className="text-[10px] font-extrabold text-zinc-900 dark:text-white uppercase tracking-wider">
+              <h4 className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                customization?.cardStyle === "frameless" 
+                  ? "text-amber-900 dark:text-amber-400" 
+                  : "text-slate-900 dark:text-zinc-100"
+              }`}>
                 {customization.customCardTitle || "Info Kustom"}
               </h4>
               {onEditField && onChangeCustomization && (
@@ -1364,14 +1413,18 @@ export default function StartScreen({
                     e.stopPropagation();
                     onChangeCustomization("showCustomCard", "false" as any);
                   }}
-                  className="p-1 rounded text-red-405 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                  className="p-1 rounded text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors"
                   title="Sembunyikan Kartu"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed font-medium">
+            <p className={`text-[10px] leading-relaxed font-medium ${
+              customization?.cardStyle === "frameless" 
+                ? "text-amber-900/80 dark:text-stone-300" 
+                : "text-slate-600 dark:text-zinc-300"
+            }`}>
               {customization.customCardContent || "Silakan ketik petunjuk atau informasi tambahan di sini."}
             </p>
             {onEditField && (
@@ -1384,7 +1437,7 @@ export default function StartScreen({
       ) : onEditField ? (
         <div 
           onClick={() => onChangeCustomization?.("showCustomCard", "true" as any)}
-          className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-zinc-400 dark:text-zinc-555 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
+          className="border border-dashed border-slate-300 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-slate-400 dark:text-zinc-500 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Tambah Kartu Kustom (Klik untuk menampilkan)</span>
@@ -1394,7 +1447,7 @@ export default function StartScreen({
       {/* Camera Selection */}
       {cameras.length > 1 && (
         <div className="w-full text-left font-sans animate-fade-in">
-          <label className="text-[9px] text-zinc-400 dark:text-zinc-555 font-bold block mb-1.5 tracking-wider uppercase select-none flex items-center gap-1.5">
+          <label className="text-[9px] text-slate-500 dark:text-zinc-400 font-bold block mb-1.5 tracking-wider uppercase select-none flex items-center gap-1.5">
             <Settings className="w-3 h-3" style={customization?.primaryColor ? { color: customization.primaryColor } : undefined} />
             {onEditField && onChangeCustomization ? (
               <input
@@ -1402,7 +1455,7 @@ export default function StartScreen({
                 value={customization?.cameraSelectLabel ?? "PILIH KAMERA AKTIF"}
                 onChange={(e) => onChangeCustomization("cameraSelectLabel", e.target.value)}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-transparent border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[9px] text-zinc-400 dark:text-zinc-555 font-bold tracking-wider uppercase w-full max-w-[200px]"
+                className="bg-transparent border border-dashed border-slate-300 dark:border-zinc-800 rounded px-1.5 py-0.5 focus:outline-none focus:border-blue-500 text-[9px] text-slate-500 dark:text-zinc-400 font-bold tracking-wider uppercase w-full max-w-[200px]"
                 placeholder="PILIH KAMERA AKTIF..."
               />
             ) : (
@@ -1412,7 +1465,7 @@ export default function StartScreen({
           <select
             value={selectedCameraId}
             onChange={(e) => setSelectedCameraId(e.target.value)}
-            className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 text-xs text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-zinc-950 dark:focus:border-zinc-100 focus:ring-2 focus:ring-zinc-900/5 dark:focus:ring-zinc-100/5 font-sans cursor-pointer transition-all"
+            className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl p-3 text-xs text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-slate-900 dark:focus:border-zinc-100 focus:ring-2 focus:ring-slate-900/5 dark:focus:ring-zinc-100/5 font-sans cursor-pointer transition-all shadow-sm"
             style={
               customization?.primaryColor
                 ? { borderColor: `${customization.primaryColor}30` }
@@ -1424,7 +1477,7 @@ export default function StartScreen({
                 {cam.label || `Kamera ${cam.deviceId.slice(0, 5)}`}
               </option>
             ))}
-              </select>
+          </select>
         </div>
       )}
 
@@ -1464,7 +1517,7 @@ export default function StartScreen({
                   onStart();
                 }
               }}
-              disabled={!onEditField && !canStart}
+              type="button"
               style={getButtonStyle()}
               className={getButtonClasses(customization?.cardStyle)}
             >
@@ -1474,7 +1527,7 @@ export default function StartScreen({
                   value={customization?.startButtonText ?? "Mulai Sesi Foto"}
                   onChange={(e) => onChangeCustomization("startButtonText", e.target.value)}
                   onClick={(e) => e.stopPropagation()}
-                  className="bg-transparent border border-dashed border-zinc-500 dark:border-zinc-400 rounded px-1.5 py-0.5 focus:outline-none text-center font-bold tracking-wider uppercase w-full animate-none text-current"
+                  className="bg-transparent border border-dashed border-slate-500 dark:border-zinc-400 rounded px-1.5 py-0.5 focus:outline-none text-center font-bold tracking-wider uppercase w-full animate-none text-current"
                   placeholder="Edit Tombol Mulai..."
                 />
               ) : (
@@ -1490,9 +1543,9 @@ export default function StartScreen({
             {onEditField && onChangeCustomization && (
               <div 
                 onClick={(e) => e.stopPropagation()}
-                className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-zinc-955/90 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-zinc-850 z-35 backdrop-blur-md"
+                className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-955/90 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-slate-700 dark:border-zinc-850 z-35 backdrop-blur-md font-sans"
               >
-                <span className="text-zinc-450 mr-0.5 text-[8px]">Tombol:</span>
+                <span className="text-slate-400 dark:text-zinc-450 mr-0.5 text-[8px]">Tombol:</span>
                 {(["sm", "md", "lg"] as const).map((sz) => (
                   <button
                     key={sz}
@@ -1504,20 +1557,20 @@ export default function StartScreen({
                     className={`px-1.5 py-0.5 rounded uppercase text-[7px] font-bold ${
                       (customization?.startButtonSize || "md") === sz 
                         ? "bg-blue-600 text-white shadow-sm" 
-                        : "text-zinc-400 hover:text-zinc-202 hover:bg-zinc-800"
+                        : "text-slate-300 dark:text-zinc-400 hover:text-white hover:bg-slate-800 dark:hover:bg-zinc-800"
                     }`}
                   >
                     {sz === "sm" ? "Kecil" : sz === "md" ? "Sedang" : "Besar"}
                   </button>
                 ))}
-                <div className="w-[1px] h-3 bg-zinc-800 mx-1" />
+                <div className="w-[1px] h-3 bg-slate-700 dark:bg-zinc-800 mx-1" />
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onChangeCustomization("hideStartBtn", "true" as any);
                   }}
-                  className="p-1 rounded text-red-405 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                  className="p-1 rounded text-rose-400 hover:text-rose-300 hover:bg-rose-500/20 transition-colors"
                   title="Hapus Tombol"
                 >
                   <Trash2 className="w-3 h-3" />
@@ -1529,7 +1582,7 @@ export default function StartScreen({
       ) : onEditField ? (
         <div 
           onClick={() => onChangeCustomization?.("hideStartBtn", "false" as any)}
-          className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-zinc-400 dark:text-zinc-555 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
+          className="border border-dashed border-slate-300 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-slate-400 dark:text-zinc-500 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Tombol Mulai Tersembunyi (Klik untuk menampilkan kembali)</span>
@@ -1565,7 +1618,7 @@ export default function StartScreen({
                 value={config.footerText}
                 onChange={(e) => onChangeConfig("footerText", e.target.value)}
                 onClick={(e) => e.stopPropagation()}
-                className="text-[9px] text-zinc-655 dark:text-zinc-400 select-none font-semibold bg-zinc-50/50 dark:bg-[#121214] border border-dashed border-zinc-300 dark:border-zinc-800 rounded px-2 py-0.5 text-center focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 w-full max-w-xs"
+                className="text-[9px] text-slate-600 dark:text-zinc-400 select-none font-semibold bg-slate-100/60 dark:bg-[#121214] border border-dashed border-slate-300 dark:border-zinc-800 rounded px-2 py-0.5 text-center focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 w-full max-w-xs"
                 placeholder="Tulis copyright / footer disini..."
               />
               
@@ -1573,16 +1626,16 @@ export default function StartScreen({
               {onChangeCustomization && (
                 <div 
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-zinc-955/90 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-zinc-850 z-35 backdrop-blur-md font-sans"
+                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-955/90 text-white text-[9px] font-semibold px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all flex items-center gap-1 shadow-lg border border-slate-700 dark:border-zinc-850 z-35 backdrop-blur-md font-sans"
                 >
-                  <span className="text-zinc-450 mr-0.5 text-[8px]">Footer:</span>
+                  <span className="text-slate-400 dark:text-zinc-450 mr-0.5 text-[8px]">Footer:</span>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onChangeCustomization("hideFooterText", "true" as any);
                     }}
-                    className="p-1 rounded text-red-405 hover:text-red-300 hover:bg-red-500/10 transition-colors"
+                    className="p-1 rounded text-rose-400 hover:text-rose-300 hover:bg-rose-500/20 transition-colors"
                     title="Hapus Footer"
                   >
                     <Trash2 className="w-3 h-3" />
@@ -1590,16 +1643,16 @@ export default function StartScreen({
                 </div>
               )}
             </div>
-          ) : (
-            <p className="text-[9px] text-zinc-405 dark:text-zinc-555 select-none font-semibold mt-1">
-              {config.footerText || "© 2026 Glowbooth Studio. All rights reserved."}
+          ) : config.footerText ? (
+            <p className="text-[9px] text-slate-500 dark:text-zinc-400 select-none font-semibold mt-1">
+              {config.footerText}
             </p>
-          )}
+          ) : null}
         </InteractiveWrapper>
       ) : onEditField ? (
         <div 
           onClick={() => onChangeCustomization?.("hideFooterText", "false" as any)}
-          className="border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-zinc-400 dark:text-zinc-555 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-zinc-50 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
+          className="border border-dashed border-slate-300 dark:border-zinc-800 rounded-lg p-3 text-[10px] text-slate-400 dark:text-zinc-500 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-zinc-900/30 transition-all w-full select-none font-sans font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Teks Kaki (Footer) Tersembunyi (Klik untuk menampilkan kembali)</span>

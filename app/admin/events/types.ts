@@ -4,9 +4,9 @@ export interface EventItem {
   name: string;
   date: string;
   location: string;
-  price_per_session: number;
-  logo_url: string;
-  qris_url: string;
+  price_per_session?: number;
+  logo_url?: string;
+  qris_url?: string;
   is_active: boolean;
   allowed_presets?: string[];
   allowed_filters?: string[];

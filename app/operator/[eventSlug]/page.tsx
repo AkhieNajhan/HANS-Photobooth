@@ -153,14 +153,14 @@ export default function OperatorEventDashboard() {
           sessionStorage.setItem("glow_active_event_slug", eventSlug);
         }
 
-        let uiTheme = event.bg_theme || "sunset";
+        let uiTheme = config.bgTheme || "sunset";
         let uiFont = "inter";
         let welcomeText = "";
         let footerText = "";
-        let logoUrl = event.logo_url || "";
-        let qrisUrl = event.qris_url || "";
-        let showPayment = event.show_payment !== false;
-        let showSetup = event.show_setup !== false;
+        let logoUrl = event.logo_url || config.logoUrl || "";
+        let qrisUrl = event.qris_url || config.qrisUrl || "";
+        let showPayment = event.show_payment !== null && event.show_payment !== undefined ? event.show_payment : (config.showPayment !== false);
+        let showSetup = event.show_setup !== null && event.show_setup !== undefined ? event.show_setup : (config.showSetup !== false);
         let mirrorDefault = true;
         let countdownDuration = 3;
         let allowedLayouts = ["strip"];
@@ -222,7 +222,7 @@ export default function OperatorEventDashboard() {
           eventName: event.name,
           date: event.date || "",
           location: event.location || "",
-          pricePerSession: event.price_per_session ?? 25000,
+          pricePerSession: event.price_per_session ?? config.pricePerSession ?? 25000,
           logoUrl,
           qrisUrl,
           allowedPresets: event.allowed_presets || [],
@@ -266,15 +266,15 @@ export default function OperatorEventDashboard() {
               eventName: updatedEvent.name,
               date: updatedEvent.date || "",
               location: updatedEvent.location || "",
-              pricePerSession: updatedEvent.price_per_session ?? 25000,
-              logoUrl: updatedEvent.logo_url || "",
-              qrisUrl: updatedEvent.qris_url || "",
+              pricePerSession: updatedEvent.price_per_session ?? config.pricePerSession ?? 25000,
+              logoUrl: updatedEvent.logo_url || config.logoUrl || "",
+              qrisUrl: updatedEvent.qris_url || config.qrisUrl || "",
               allowedPresets: updatedEvent.allowed_presets || [],
               allowedFilters: updatedEvent.allowed_filters || [],
               allowedStickers: updatedEvent.allowed_stickers || [],
-              bgTheme: updatedEvent.bg_theme || "sunset",
-              showPayment: updatedEvent.show_payment !== false,
-              showSetup: updatedEvent.show_setup !== false,
+              bgTheme: config.bgTheme || "sunset",
+              showPayment: updatedEvent.show_payment !== null && updatedEvent.show_payment !== undefined ? updatedEvent.show_payment : (config.showPayment !== false),
+              showSetup: updatedEvent.show_setup !== null && updatedEvent.show_setup !== undefined ? updatedEvent.show_setup : (config.showSetup !== false),
             }, false);
           }
         }
@@ -353,8 +353,17 @@ export default function OperatorEventDashboard() {
       if (!mounted) return;
 
       // Theme initialization
-      const isDark = document.documentElement.classList.contains("dark");
-      setTheme(isDark ? "dark" : "light");
+      const savedTheme = sessionStorage.getItem("glow_theme");
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark");
+        setTheme("dark");
+      } else if (savedTheme === "light") {
+        document.documentElement.classList.remove("dark");
+        setTheme("light");
+      } else {
+        const isDark = document.documentElement.classList.contains("dark");
+        setTheme(isDark ? "dark" : "light");
+      }
       
       // Hydrate form states
       const savedName = sessionStorage.getItem("glow_customer_name");
@@ -466,8 +475,8 @@ export default function OperatorEventDashboard() {
   // Loading State
   if (!currentOperator || isLoading) {
     return (
-      <div className="min-h-screen bg-[#121214] flex flex-col items-center justify-center gap-4 text-zinc-400 font-mono text-xs">
-        <div className="w-8 h-8 rounded-full border-2 border-zinc-700 border-t-zinc-300 animate-spin" />
+      <div className="min-h-screen bg-slate-900 dark:bg-[#121214] flex flex-col items-center justify-center gap-4 text-slate-400 dark:text-zinc-400 font-mono text-xs">
+        <div className="w-8 h-8 rounded-full border-2 border-slate-700 dark:border-zinc-700 border-t-slate-300 dark:border-t-zinc-300 animate-spin" />
         <span>Memverifikasi Sesi Event Operator...</span>
       </div>
     );
@@ -479,19 +488,19 @@ export default function OperatorEventDashboard() {
   const getPageBgClass = (style?: string) => {
     switch (style) {
       case "neobrutalist":
-        return "bg-[#FFF9F2] dark:bg-[#0f172a] text-black dark:text-white";
+        return "bg-[#FFF9F2] dark:bg-[#0f172a] text-slate-900 dark:text-white";
       case "frameless":
-        return "bg-[#FAF6F0] dark:bg-[#181112] text-zinc-850 dark:text-[#e3e3e3]";
+        return "bg-[#FAF6F0] dark:bg-[#181112] text-amber-950 dark:text-[#e3e3e3]";
       case "glass":
-        return "bg-gradient-to-br from-[#0a0d1a] via-[#05060b] to-[#020305] text-zinc-100 dark:text-zinc-100";
+        return "bg-gradient-to-br from-slate-100 via-rose-50 to-amber-50 dark:from-[#0a0d1a] dark:via-[#05060b] dark:to-[#020305] text-slate-900 dark:text-zinc-100";
       case "classic":
       default:
-        return "bg-[#FBFBFA] dark:bg-[#0B0B0C] text-zinc-850 dark:text-[#E3E3E3]";
+        return "bg-slate-50 dark:bg-[#0B0B0C] text-slate-900 dark:text-[#E3E3E3]";
     }
   };
 
   return (
-    <div className={`min-h-screen ${getPageBgClass(customization?.cardStyle)} flex flex-col selection:bg-zinc-200 dark:selection:bg-zinc-850 transition-colors duration-300 relative overflow-x-hidden overflow-y-auto`} style={{ fontFamily: getFontFamilyName(config?.fontStyle || 'inter') }}>
+    <div className={`min-h-screen ${getPageBgClass(customization?.cardStyle)} flex flex-col selection:bg-rose-200 dark:selection:bg-zinc-800 transition-colors duration-300 relative overflow-x-hidden overflow-y-auto`} style={{ fontFamily: getFontFamilyName(config?.fontStyle || 'inter') }}>
       
       {/* Dynamic Template-specific visual decorations */}
       <TemplateDecoration cardStyle={customization?.cardStyle} customization={customization} />
@@ -500,16 +509,16 @@ export default function OperatorEventDashboard() {
       <div className="fixed top-6 right-6 z-50">
         <DropdownMenu>
           <DropdownMenuTrigger
-            className="w-10 h-10 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex items-center justify-center hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer shadow-sm transition-all focus:outline-none"
+            className="w-10 h-10 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md flex items-center justify-center hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer shadow-md transition-all focus:outline-none text-slate-700 dark:text-zinc-300"
             aria-label="Operator Menu"
           >
-            <MoreVertical className="w-5 h-5 text-zinc-650 dark:text-zinc-455" />
+            <MoreVertical className="w-5 h-5 text-slate-600 dark:text-zinc-400" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 mt-2 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-850/80 shadow-lg p-1.5 rounded-lg">
+          <DropdownMenuContent align="end" className="w-56 mt-2 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 shadow-xl p-1.5 rounded-xl">
             <div className="px-2 py-2 flex flex-col gap-0.5 select-none">
-              <span className="text-[9px] text-zinc-405 dark:text-zinc-500 font-bold tracking-wider font-mono block uppercase">OPERATOR AKTIF</span>
-              <span className="text-sm font-bold text-zinc-900 dark:text-white truncate">{currentOperator || "Operator"}</span>
-              <span className="text-[10px] text-zinc-500 font-mono mt-0.5">{config.eventName || "Photobooth"}</span>
+              <span className="text-[9px] text-slate-400 dark:text-zinc-500 font-bold tracking-wider font-mono block uppercase">OPERATOR AKTIF</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-white truncate">{currentOperator || "Operator"}</span>
+              <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono mt-0.5">{config.eventName || "Photobooth"}</span>
             </div>
             
             <DropdownMenuSeparator />
@@ -517,7 +526,7 @@ export default function OperatorEventDashboard() {
             {/* Back to select event */}
             <DropdownMenuItem 
               onClick={() => router.push("/operator?step=event-terjadwal")} 
-              className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-md cursor-pointer focus:outline-none transition-colors"
+              className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900 rounded-md cursor-pointer focus:outline-none transition-colors"
             >
               <Layers className="w-4 h-4 text-emerald-500" />
               <span>Ganti Event</span>
@@ -525,7 +534,7 @@ export default function OperatorEventDashboard() {
 
             <DropdownMenuItem 
               onClick={toggleTheme} 
-              className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-900 rounded-md cursor-pointer focus:outline-none transition-colors"
+              className="flex items-center gap-2 px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900 rounded-md cursor-pointer focus:outline-none transition-colors"
             >
               {theme === "dark" ? (
                 <>

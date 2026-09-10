@@ -159,14 +159,14 @@ export default function CustomerBoothSession() {
         }
 
         if (active) {
-          let uiTheme = event.bg_theme || "sunset";
+          let uiTheme = config.bgTheme || "sunset";
           let uiFont = "inter";
           let welcomeText = "";
           let footerText = "";
-          let logoUrl = event.logo_url || "";
-          let qrisUrl = event.qris_url || "";
-          let showPayment = event.show_payment !== false;
-          let showSetup = event.show_setup !== false;
+          let logoUrl = event.logo_url || config.logoUrl || "";
+          let qrisUrl = event.qris_url || config.qrisUrl || "";
+          let showPayment = event.show_payment !== null && event.show_payment !== undefined ? event.show_payment : (config.showPayment !== false);
+          let showSetup = event.show_setup !== null && event.show_setup !== undefined ? event.show_setup : (config.showSetup !== false);
           let mirrorDefault = true;
           let countdownDuration = 3;
           let allowedLayouts = ["strip"];
@@ -228,7 +228,7 @@ export default function CustomerBoothSession() {
             eventName: event.name,
             date: event.date || "",
             location: event.location || "",
-            pricePerSession: event.price_per_session ?? 25000,
+            pricePerSession: event.price_per_session ?? config.pricePerSession ?? 25000,
             logoUrl,
             qrisUrl,
             allowedPresets: event.allowed_presets || [],
@@ -273,15 +273,15 @@ export default function CustomerBoothSession() {
               eventName: updatedEvent.name,
               date: updatedEvent.date || "",
               location: updatedEvent.location || "",
-              pricePerSession: updatedEvent.price_per_session ?? 25000,
-              logoUrl: updatedEvent.logo_url || "",
-              qrisUrl: updatedEvent.qris_url || "",
+              pricePerSession: updatedEvent.price_per_session ?? config.pricePerSession ?? 25000,
+              logoUrl: updatedEvent.logo_url || config.logoUrl || "",
+              qrisUrl: updatedEvent.qris_url || config.qrisUrl || "",
               allowedPresets: updatedEvent.allowed_presets || [],
               allowedFilters: updatedEvent.allowed_filters || [],
               allowedStickers: updatedEvent.allowed_stickers || [],
-              bgTheme: updatedEvent.bg_theme || "sunset",
-              showPayment: updatedEvent.show_payment !== false,
-              showSetup: updatedEvent.show_setup !== false,
+              bgTheme: config.bgTheme || "sunset",
+              showPayment: updatedEvent.show_payment !== null && updatedEvent.show_payment !== undefined ? updatedEvent.show_payment : (config.showPayment !== false),
+              showSetup: updatedEvent.show_setup !== null && updatedEvent.show_setup !== undefined ? updatedEvent.show_setup : (config.showSetup !== false),
             }, false);
           }
         }
@@ -814,7 +814,7 @@ export default function CustomerBoothSession() {
     if (soundEnabled) playShutterSound();
     
     setFlashActive(true);
-    captureSingleFrame(slotIndex);
+    await captureSingleFrame(slotIndex);
     await delay(150);
     setFlashActive(false);
 
@@ -823,7 +823,52 @@ export default function CustomerBoothSession() {
     setIsCapturing(false);
   };
 
-  const captureSingleFrame = (slotIndex?: number) => {
+  const captureFromDslr = async (): Promise<string | null> => {
+    const captureUrl = config.dslrCaptureUrl || "http://localhost:5001/capture";
+    try {
+      const res = await fetch(captureUrl, { method: "GET" });
+      if (!res.ok) throw new Error("Gagal mengambil gambar dari DSLR");
+      
+      const contentType = res.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const data = await res.json();
+        if (data.success && data.image) {
+          return data.image; // dataURL
+        }
+        throw new Error(data.message || "Gagal mengambil gambar dari DSLR (JSON)");
+      } else {
+        const blob = await res.blob();
+        return new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+    } catch (err) {
+      console.error("DSLR Capture Error:", err);
+      toast.error("Gagal menjepret dengan DSLR. Menggunakan webcam kamera sebagai cadangan.");
+      return null;
+    }
+  };
+
+  const captureSingleFrame = async (slotIndex?: number) => {
+    if (config.cameraSourceType === "dslr") {
+      const dslrImage = await captureFromDslr();
+      if (dslrImage) {
+        setCapturedPhotos((prev) => {
+          const next = [...prev];
+          if (typeof slotIndex === "number") {
+            next[slotIndex] = dslrImage;
+          } else {
+            next.push(dslrImage);
+          }
+          return next;
+        });
+        return;
+      }
+    }
+
     if (!videoRef.current) return;
 
     const video = videoRef.current;
@@ -1129,14 +1174,14 @@ export default function CustomerBoothSession() {
   const getPageBgClass = (style?: string) => {
     switch (style) {
       case "neobrutalist":
-        return "bg-[#FFF9F2] dark:bg-[#0f172a] text-black dark:text-white";
+        return "bg-[#FFF9F2] dark:bg-[#0f172a] text-slate-900 dark:text-white";
       case "frameless":
-        return "bg-[#FAF6F0] dark:bg-[#181112] text-zinc-850 dark:text-[#e3e3e3]";
+        return "bg-[#FAF6F0] dark:bg-[#181112] text-amber-950 dark:text-[#e3e3e3]";
       case "glass":
-        return "bg-gradient-to-br from-[#0a0d1a] via-[#05060b] to-[#020305] text-zinc-100 dark:text-zinc-100";
+        return "bg-gradient-to-br from-slate-100 via-sky-50 to-amber-50 dark:from-[#0a0d1a] dark:via-[#05060b] dark:to-[#020305] text-slate-900 dark:text-zinc-100";
       case "classic":
       default:
-        return "bg-[#FBFBFA] dark:bg-[#0B0B0C] text-zinc-850 dark:text-[#E3E3E3]";
+        return "bg-slate-50 dark:bg-[#0B0B0C] text-slate-900 dark:text-[#E3E3E3]";
     }
   };
 

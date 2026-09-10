@@ -3212,6 +3212,7 @@ export default function VisualBuilder({ initialData, templates = [], onSave, onC
                 isBuilder={true}
                 selectedComponent={selectedComponent}
                 onSelectComponent={setSelectedComponent}
+                hideSidePanels={previewScreen === "capture" || previewScreen === "share" || previewScreen === "payment"}
                 onUpdateCustomization={(key, value) => {
                   if (key === "groomLabel") setGroomLabel(value);
                   if (key === "groomSubLabel") setGroomSubLabel(value);

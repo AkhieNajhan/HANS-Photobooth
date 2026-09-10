@@ -1,17 +1,13 @@
 "use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EventConfig, PhotoStrip } from "../../hooks/usePhotoboothStore";
-import { Camera, Palette, Clock, Image as ImageIcon, Sparkles, Calendar } from "lucide-react";
+import { Camera, Image as ImageIcon, Sparkles, Calendar } from "lucide-react";
 
 import { OverviewTabProps } from "../types";
 export default function OverviewTab({
   photos,
   config,
 }: OverviewTabProps) {
-  const activePreset = config.presetTemplates?.find((p) => p.id === config.activePresetTemplateId);
-  const activeFrameName = activePreset ? activePreset.name : "Default Neon";
-
   // Get the 4 most recent photos
   const recentPhotos = photos.slice(0, 4);
 
@@ -31,76 +27,6 @@ export default function OverviewTab({
         </p>
       </div>
 
-      {/* Grid Cards Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        
-        {/* Total Jepretan */}
-        <Card className="bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/60 shadow-[0_4px_20px_rgb(0,0,0,0.02)] rounded-2xl transition-all duration-300 hover:shadow-md group">
-          <CardHeader className="pb-2 flex flex-row items-start justify-between space-y-0">
-            <div className="space-y-1.5">
-              <CardDescription className="text-xs font-medium text-zinc-500 uppercase tracking-wider">
-                Total Jepretan
-              </CardDescription>
-              <CardTitle className="text-4xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
-                {photos.length}
-              </CardTitle>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-400 shrink-0 ring-1 ring-inset ring-zinc-200/50 dark:ring-zinc-800/50 group-hover:scale-105 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all">
-              <Camera className="w-5 h-5" />
-            </div>
-          </CardHeader>
-          <CardContent className="pt-2">
-            <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Foto strip berhasil diambil dan tersimpan aman di server lokal.
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Bingkai Aktif */}
-        <Card className="bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/60 shadow-[0_4px_20px_rgb(0,0,0,0.02)] rounded-2xl transition-all duration-300 hover:shadow-md group">
-          <CardHeader className="pb-2 flex flex-row items-start justify-between space-y-0">
-            <div className="space-y-1.5 flex-1 min-w-0 pr-3">
-              <CardDescription className="text-xs font-medium text-zinc-500 uppercase tracking-wider">
-                Bingkai Terpasang
-              </CardDescription>
-              <CardTitle className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight truncate pt-2">
-                {activeFrameName}
-              </CardTitle>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-400 shrink-0 ring-1 ring-inset ring-zinc-200/50 dark:ring-zinc-800/50 group-hover:scale-105 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-all">
-              <Palette className="w-5 h-5" />
-            </div>
-          </CardHeader>
-          <CardContent className="pt-2">
-            <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Bingkai *overlay* PNG yang aktif digunakan pada sistem kamera.
-            </p>
-          </CardContent>
-        </Card>
-
-        {/* Hitung Mundur */}
-        <Card className="bg-white dark:bg-zinc-950 border-none ring-1 ring-inset ring-zinc-200/80 dark:ring-zinc-800/60 shadow-[0_4px_20px_rgb(0,0,0,0.02)] rounded-2xl transition-all duration-300 hover:shadow-md group col-span-1 sm:col-span-2 lg:col-span-1">
-          <CardHeader className="pb-2 flex flex-row items-start justify-between space-y-0">
-            <div className="space-y-1.5">
-              <CardDescription className="text-xs font-medium text-zinc-500 uppercase tracking-wider">
-                Timer Kamera
-              </CardDescription>
-              <CardTitle className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight pt-1">
-                {config.countdownDuration ?? 3} Detik
-              </CardTitle>
-            </div>
-            <div className="w-10 h-10 rounded-xl bg-zinc-50 dark:bg-zinc-900 flex items-center justify-center text-zinc-600 dark:text-zinc-400 shrink-0 ring-1 ring-inset ring-zinc-200/50 dark:ring-zinc-800/50 group-hover:scale-105 group-hover:text-amber-600 dark:group-hover:text-amber-500 transition-all">
-              <Clock className="w-5 h-5" />
-            </div>
-          </CardHeader>
-          <CardContent className="pt-2">
-            <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Jeda persiapan pose pengunjung sebelum rana memotret.
-            </p>
-          </CardContent>
-        </Card>
-
-      </div>
 
       {/* Recent Activity Gallery */}
       <div className="flex flex-col gap-4 mt-2">

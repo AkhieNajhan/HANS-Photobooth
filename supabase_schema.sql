@@ -104,6 +104,7 @@ create table if not exists photo_strips (
 alter table photo_strips add column if not exists captured_photos text[];
 alter table photo_strips add column if not exists payment_method text;
 alter table photo_strips add column if not exists amount integer;
+alter table photo_strips add column if not exists show_on_landing boolean default false;
 
 -- Index untuk performa query foto (descending)
 create index if not exists photo_strips_created_at_idx on photo_strips (created_at desc);
@@ -272,8 +273,8 @@ insert into auth.users (
 ) values (
   'b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12',
   '00000000-0000-0000-0000-000000000000',
-  'ani@glowbooth.com',
-  crypt('1111', gen_salt('bf', 10)),
+  'anii@glowbooth.com',
+  crypt('11111', gen_salt('bf', 10)),
   now(),
   '{"provider":"email","providers":["email"]}',
   '{"role":"operator","display_name":"Ani Wijaya"}',
@@ -932,4 +933,18 @@ values
   ('9a0b1c2d-3e4f-5a6b-7c8d-9e0f1a2b3c4d', 'customCard', '{"showCustomCard": true, "customCardTitle": "Pengambilan Foto", "customCardContent": "Setelah berfoto selesai, silakan ambil cetakan foto di meja penyerahan souvenir luar aula.", "cardStyle": "glass"}')
 on conflict (ui_template_id, component_id) do update set
   properties = excluded.properties;
+
+
+-- ── 16. Grant Permissions to API Roles ───────────────────────────────────────
+-- Supabase uses 'anon', 'authenticated', and 'service_role' to interact with the tables.
+-- We explicitly grant select, insert, update, and delete permissions to ensure clients can execute operations.
+grant all privileges on table public.booth_config to anon, authenticated, service_role;
+grant all privileges on table public.filter_assets to anon, authenticated, service_role;
+grant all privileges on table public.sticker_assets to anon, authenticated, service_role;
+grant all privileges on table public.preset_templates to anon, authenticated, service_role;
+grant all privileges on table public.photo_strips to anon, authenticated, service_role;
+grant all privileges on table public.events to anon, authenticated, service_role;
+grant all privileges on table public.ui_templates to anon, authenticated, service_role;
+grant all privileges on table public.ui_components to anon, authenticated, service_role;
+
 

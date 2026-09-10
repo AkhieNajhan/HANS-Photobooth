@@ -103,6 +103,8 @@ export interface EventConfig {
   cameraResolution?: string;
   printerConnectionType?: "usb" | "bluetooth" | "browser";
   bluetoothDeviceName?: string;
+  cameraSourceType?: "webcam" | "dslr";
+  dslrCaptureUrl?: string;
 }
 
 export interface UiTemplate {
@@ -134,6 +136,7 @@ export interface PhotoStrip {
   capturedPhotos?: string[]; // array of base64 individual photos
   paymentMethod?: string;
   amount?: number;
+  showOnLanding?: boolean;
 }
 
 export const GLOBAL_BOOTH_ID = "00000000-0000-0000-0000-000000000000";
@@ -173,7 +176,7 @@ const DEFAULT_CONFIG: EventConfig = {
   bgTheme: "sunset",
   fontStyle: "inter",
   welcomeText: "Silakan pilih salah satu opsi pembayaran di bawah ini untuk memulai sesi foto Anda.",
-  footerText: "© 2026 Glowbooth Studio. All rights reserved.",
+  footerText: "",
   showPayment: true,
   showSetup: true,
   printerName: "Default USB Printer",
@@ -183,6 +186,8 @@ const DEFAULT_CONFIG: EventConfig = {
   cameraResolution: "1080p",
   printerConnectionType: "browser",
   bluetoothDeviceName: "",
+  cameraSourceType: "webcam",
+  dslrCaptureUrl: "http://localhost:5001/capture",
 };
 
 // ─── LocalStorage helpers (fallback & cross-tab sync cache) ───────────────────
@@ -275,6 +280,8 @@ function migrateConfig(parsed: EventConfig): { config: EventConfig; changed: boo
   if (parsed.cameraResolution === undefined) { parsed.cameraResolution = "1080p"; changed = true; }
   if (parsed.printerConnectionType === undefined) { parsed.printerConnectionType = "browser"; changed = true; }
   if (parsed.bluetoothDeviceName === undefined) { parsed.bluetoothDeviceName = ""; changed = true; }
+  if (parsed.cameraSourceType === undefined) { parsed.cameraSourceType = "webcam"; changed = true; }
+  if (parsed.dslrCaptureUrl === undefined) { parsed.dslrCaptureUrl = "http://localhost:5001/capture"; changed = true; }
 
   return { config: parsed, changed };
 }
@@ -971,7 +978,7 @@ export function usePhotoboothStore() {
               bg_theme: "romantic",
               font_style: "playfair",
               welcome_text: "Silakan isi data kunjungan Anda untuk memasuki resepsi pernikahan kami dan mengabadikan momen bahagia ini.",
-              footer_text: "Happy Wedding • Powered by Glowbooth",
+              footer_text: "",
               show_payment: true,
               show_setup: true,
               mirror_default: true,
@@ -1063,7 +1070,7 @@ export function usePhotoboothStore() {
               bg_theme: "sunset",
               font_style: "outfit",
               welcome_text: "Halo Teman-Teman! Selamat datang di Photobooth Sekolah. Masukkan nama dan kelasmu untuk mencetak foto keseruan hari ini!",
-              footer_text: "Pesta Sekolah • Powered by Glowbooth",
+              footer_text: "",
               show_payment: false,
               show_setup: true,
               mirror_default: true,
@@ -1154,7 +1161,7 @@ export function usePhotoboothStore() {
               bg_theme: "luxury",
               font_style: "cabinet",
               welcome_text: "Selamat atas kelulusan Anda! Silakan masukkan nama dan gelar lengkap untuk mencetak foto kenangan kelulusan resmi.",
-              footer_text: "Graduation Day • Powered by Glowbooth",
+              footer_text: "",
               show_payment: true,
               show_setup: true,
               mirror_default: true,
@@ -1248,10 +1255,26 @@ export function usePhotoboothStore() {
         }
 
         // ── Photos ───────────────────────────────────────────────────────────
-        const { data: photoRows, error: photoErr } = await supabase
+        let photoRows: any[] | null = null;
+        let photoErr: any = null;
+
+        const res = await supabase
           .from("photo_strips")
-          .select("id, data_url, customer_name, customer_phone, sessions_count, timestamp, operator_name, captured_photos, payment_method, amount")
+          .select("id, data_url, customer_name, customer_phone, sessions_count, timestamp, operator_name, captured_photos, payment_method, amount, show_on_landing")
           .order("created_at", { ascending: false });
+        
+        photoRows = res.data;
+        photoErr = res.error;
+
+        if (photoErr && (photoErr.code === "42703" || photoErr.message?.includes("show_on_landing"))) {
+          console.warn("[Supabase] show_on_landing column missing in photo_strips table, falling back...");
+          const fallbackRes = await supabase
+            .from("photo_strips")
+            .select("id, data_url, customer_name, customer_phone, sessions_count, timestamp, operator_name, captured_photos, payment_method, amount")
+            .order("created_at", { ascending: false });
+          photoRows = fallbackRes.data;
+          photoErr = fallbackRes.error;
+        }
 
         if (photoErr || !photoRows) {
           setPhotos(lsGetPhotos());
@@ -1267,6 +1290,7 @@ export function usePhotoboothStore() {
             operatorName: (row as any).operator_name ?? undefined,
             paymentMethod: (row as any).payment_method ?? undefined,
             amount: (row as any).amount ?? undefined,
+            showOnLanding: (row as any).show_on_landing ?? false,
           }));
           setPhotos(mapped);
           lsSetPhotos(mapped);
@@ -1551,6 +1575,8 @@ export function usePhotoboothStore() {
         cameraResolution: updatedConfig.cameraResolution || "1080p",
         printerConnectionType: updatedConfig.printerConnectionType || "browser",
         bluetoothDeviceName: updatedConfig.bluetoothDeviceName || "",
+        cameraSourceType: updatedConfig.cameraSourceType || "webcam",
+        dslrCaptureUrl: updatedConfig.dslrCaptureUrl || "http://localhost:5001/capture",
       };
       const { error } = await supabase
         .from("booth_config")
@@ -1720,6 +1746,35 @@ export function usePhotoboothStore() {
       await supabase.from("photo_strips").delete().neq("id", GLOBAL_BOOTH_ID);
     } catch (err) {
       console.error("[Supabase] clearPhotos error:", err);
+    }
+  }, []);
+
+  const togglePhotoLanding = useCallback(async (id: string, currentShowOnLanding: boolean) => {
+    try {
+      const { error } = await supabase
+        .from("photo_strips")
+        .update({ show_on_landing: !currentShowOnLanding })
+        .eq("id", id);
+      
+      if (error) {
+        if (error.code === "42703" || error.message?.includes("show_on_landing")) {
+          toast.error("Kolom 'show_on_landing' belum terpasang di database Supabase Anda. Harap jalankan script migrasi SQL.");
+          return false;
+        }
+        throw error;
+      }
+      
+      setPhotos((prev) => {
+        const updated = prev.map((p) => (p.id === id ? { ...p, showOnLanding: !currentShowOnLanding } : p));
+        setTimeout(() => lsSetPhotos(updated), 0);
+        return updated;
+      });
+      toast.success(currentShowOnLanding ? "Foto dihapus dari Landing Page." : "Foto berhasil ditampilkan di Landing Page!");
+      return true;
+    } catch (err: any) {
+      console.error("[Supabase] togglePhotoLanding error:", err);
+      toast.error(`Gagal mengubah status: ${err.message || err}`);
+      return false;
     }
   }, []);
 
@@ -2161,6 +2216,7 @@ export function usePhotoboothStore() {
     addPhoto,
     deletePhoto,
     clearPhotos,
+    togglePhotoLanding,
     addFilterAsset,
     deleteFilterAsset,
     addStickerAsset,

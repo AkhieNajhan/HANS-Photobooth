@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Image as ImageIcon, Download, Trash2, Calendar, User, Eye, Phone } from "lucide-react";
+import { Image as ImageIcon, Download, Trash2, Calendar, User, Eye, Phone, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PhotoStrip } from "../../../hooks/usePhotoboothStore";
 import ConfirmDeleteDialog from "@/components/ui/ConfirmDeleteDialog";
@@ -12,6 +12,7 @@ export default function GalleryTab({
   photos,
   clearPhotos,
   deletePhoto,
+  togglePhotoLanding,
 }: GalleryTabProps) {
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
@@ -102,6 +103,12 @@ export default function GalleryTab({
                           alt="Photostrip capture"
                           className="w-full h-full object-cover"
                         />
+                        {photo.showOnLanding && (
+                          <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1 px-2 py-1 rounded-xl bg-teal-500/90 dark:bg-teal-600/90 text-[10px] font-bold text-white backdrop-blur-sm shadow-md transition-all duration-300">
+                            <Globe className="w-3 h-3 text-white" />
+                            <span>Landing Page</span>
+                          </div>
+                        )}
                         <div className="absolute inset-0 bg-zinc-950/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-200">
                           <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 dark:bg-zinc-900/90 shadow-sm text-[11px] font-medium text-zinc-800 dark:text-zinc-200 backdrop-blur-sm">
                             <Eye className="w-3.5 h-3.5" />
@@ -139,7 +146,7 @@ export default function GalleryTab({
                   {/* Baris Tengah: Tag Operator (Jika Ada) */}
                   {photo.operatorName && (
                     <div className="flex items-center gap-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-900/40 px-2 py-1 rounded-lg ring-1 ring-inset ring-zinc-100 dark:ring-zinc-900/40">
-                      <User className="w-3 h-3 text-zinc-400 dark:text-zinc-500 shrink-0" />
+                      <User className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
                       <span className="truncate font-medium">Op: {photo.operatorName}</span>
                     </div>
                   )}
@@ -161,18 +168,37 @@ export default function GalleryTab({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={async () => {
+                          await togglePhotoLanding(photo.id, !!photo.showOnLanding);
+                        }}
+                        className={`p-2 rounded-xl ring-1 ring-inset transition-all active:scale-95 ${
+                          photo.showOnLanding
+                            ? "text-teal-600 bg-teal-50 ring-teal-200 dark:bg-teal-950/20 dark:text-teal-400 dark:ring-teal-900/30"
+                            : "text-zinc-400 bg-zinc-50 hover:text-zinc-600 hover:bg-zinc-100/80 ring-zinc-200/50 dark:bg-zinc-900/50 dark:text-zinc-500 dark:hover:text-zinc-400 dark:hover:bg-zinc-800 dark:ring-zinc-800"
+                        }`}
+                        title={photo.showOnLanding ? "Sembunyikan dari Landing Page" : "Tampilkan di Landing Page"}
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        onClick={async () => {
+                          const cleanName = (photo.customerName || "anon").trim().replace(/[^a-zA-Z0-9]/g, "_").toLowerCase() || "anon";
+                          const cleanPhone = (photo.customerPhone || "nohp").trim().replace(/[^0-9]/g, "") || "nohp";
+                          const cleanTime = (photo.timestamp || "").trim().replace(/[^a-zA-Z0-9]/g, "_") || "waktu";
+                          const formattedFilename = `${cleanName}-${cleanPhone}-${cleanTime}.png`;
+
                           try {
                             const response = await fetch(photo.dataUrl);
                             const blob = await response.blob();
                             const localUrl = URL.createObjectURL(blob);
                             const link = document.createElement("a");
-                            link.download = `photobooth-${photo.id}.png`;
+                            link.download = formattedFilename;
                             link.href = localUrl;
                             link.click();
                             setTimeout(() => URL.revokeObjectURL(localUrl), 100);
                           } catch (err) {
                             const link = document.createElement("a");
-                            link.download = `photobooth-${photo.id}.png`;
+                            link.download = formattedFilename;
                             link.href = photo.dataUrl;
                             link.click();
                           }

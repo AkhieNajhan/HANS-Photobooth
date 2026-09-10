@@ -81,61 +81,62 @@ export default function PaymentScreen({
   };
 
   const getCardStyleClasses = (style?: string) => {
+    const base = "max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 flex flex-col items-center gap-5 relative animate-scale-up transition-all shadow-2xl z-50 my-auto";
     switch (style) {
       case "glass":
-        return "max-w-md w-full bg-white/20 dark:bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-saturate-150 p-8 flex flex-col items-center gap-6 relative overflow-hidden animate-fade-in duration-300 transition-all rounded-3xl";
+        return `${base} bg-white/95 dark:bg-zinc-900/95 backdrop-blur-2xl border border-slate-200/80 dark:border-zinc-800 rounded-3xl`;
       case "frameless":
-        return "max-w-md w-full bg-[#fdfbf7]/85 dark:bg-[#161513]/85 backdrop-blur-md border border-amber-700/20 shadow-[0_12px_40px_rgba(180,83,9,0.08)] p-8 flex flex-col items-center gap-6 relative overflow-hidden animate-fade-in duration-300 transition-all rounded-3xl before:absolute before:inset-1 before:rounded-[22px] before:border-2 before:border-double before:border-amber-700/15 before:pointer-events-none";
+        return `${base} bg-[#fdfbf7] dark:bg-[#161513] backdrop-blur-md border border-amber-700/20 rounded-3xl before:absolute before:inset-1 before:rounded-[22px] before:border-2 before:border-double before:border-amber-700/20 before:pointer-events-none`;
       case "neobrutalist":
-        return "max-w-md w-full bg-[#FFF6E9] dark:bg-zinc-900 border-4 border-black dark:border-white shadow-[8px_8px_0px_0px_#000000] dark:shadow-[8px_8px_0px_0px_#ffffff] p-8 flex flex-col items-center gap-6 relative overflow-hidden animate-fade-in duration-300 transition-all rounded-none";
+        return `${base} bg-[#FFF6E9] dark:bg-zinc-900 border-4 border-black dark:border-white shadow-[8px_8px_0px_0px_#000000] dark:shadow-[8px_8px_0px_0px_#ffffff] rounded-none`;
       case "classic":
       default:
-        return "max-w-md w-full bg-white/80 dark:bg-zinc-955/75 backdrop-blur-2xl border border-zinc-200/40 dark:border-zinc-800/40 p-8 flex flex-col items-center gap-6 shadow-2xl relative overflow-hidden animate-fade-in duration-300 transition-all rounded-3xl";
+        return `${base} bg-white dark:bg-zinc-900 backdrop-blur-2xl border border-slate-200/80 dark:border-zinc-800 rounded-3xl`;
     }
   };
 
   const getSummaryBoxClasses = (style?: string) => {
     switch (style) {
       case "glass":
-        return "w-full text-left bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/10 p-4.5 rounded-2xl flex flex-col gap-2.5 transition-colors";
+        return "w-full text-left bg-slate-100/90 dark:bg-zinc-800/60 backdrop-blur-lg border border-slate-200/80 dark:border-zinc-700/60 p-4.5 rounded-2xl flex flex-col gap-2.5 transition-colors";
       case "frameless":
-        return "w-full text-left bg-[#fcf9f2]/60 dark:bg-stone-900/40 backdrop-blur-sm border border-amber-700/10 p-4.5 rounded-2xl flex flex-col gap-2.5 transition-colors";
+        return "w-full text-left bg-[#fcf9f2] dark:bg-stone-900/60 backdrop-blur-sm border border-amber-700/20 p-4.5 rounded-2xl flex flex-col gap-2.5 transition-colors";
       case "neobrutalist":
         return "w-full text-left bg-white dark:bg-zinc-800 border-4 border-black dark:border-white shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#ffffff] p-4.5 rounded-none flex flex-col gap-2.5 transition-colors";
       case "classic":
       default:
-        return "w-full text-left bg-zinc-50/50 dark:bg-zinc-955/40 p-4.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/60 flex flex-col gap-2.5 transition-colors";
+        return "w-full text-left bg-slate-50 dark:bg-zinc-800/60 p-4.5 rounded-2xl border border-slate-200/80 dark:border-zinc-700/60 flex flex-col gap-2.5 transition-colors";
     }
   };
 
   const getMethodButtonClasses = (style?: string) => {
     switch (style) {
       case "glass":
-        return "flex items-center justify-between p-4 bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/10 hover:bg-white/20 dark:hover:bg-black/25 rounded-2xl cursor-pointer text-left transition-all group/btn w-full";
+        return "flex items-center justify-between p-4 bg-slate-100/90 dark:bg-zinc-800/50 backdrop-blur-md border border-slate-200/80 dark:border-zinc-700/60 hover:bg-slate-200/90 dark:hover:bg-zinc-700/60 rounded-2xl cursor-pointer text-left transition-all group/btn w-full shadow-sm";
       case "frameless":
-        return "flex items-center justify-between p-4 bg-white/50 dark:bg-black/20 border border-amber-700/15 hover:bg-[#fcf9f2]/80 dark:hover:bg-stone-900/60 rounded-xl cursor-pointer text-left transition-all group/btn w-full";
+        return "flex items-center justify-between p-4 bg-white/90 dark:bg-stone-900/50 border border-amber-700/20 hover:bg-[#fcf9f2] dark:hover:bg-stone-800/60 rounded-xl cursor-pointer text-left transition-all group/btn w-full shadow-sm";
       case "neobrutalist":
         return "flex items-center justify-between p-4 bg-white dark:bg-zinc-800 border-4 border-black dark:border-white shadow-[4px_4px_0px_0px_#000000] dark:shadow-[4px_4px_0px_0px_#ffffff] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_0px_#000000] dark:hover:shadow-[3px_3px_0px_0px_#ffffff] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none rounded-none cursor-pointer text-left transition-all group/btn w-full";
       case "classic":
       default:
-        return "flex items-center justify-between p-4 bg-white dark:bg-zinc-955/30 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl cursor-pointer text-left transition-all group/btn w-full hover:bg-zinc-50 dark:hover:bg-zinc-900/40";
+        return "flex items-center justify-between p-4 bg-slate-50 dark:bg-zinc-800/70 border border-slate-200 dark:border-zinc-700/60 rounded-2xl cursor-pointer text-left transition-all group/btn w-full hover:bg-slate-100 dark:hover:bg-zinc-700/60 shadow-sm";
     }
   };
 
   const getIconWrapperClasses = (style?: string, type: "blue" | "emerald" = "blue") => {
     const colors = type === "blue" 
-      ? "bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30" 
-      : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/30";
+      ? "bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50" 
+      : "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50";
     switch (style) {
       case "neobrutalist":
         return `p-2.5 ${colors} border-2 border-black dark:border-white rounded-none`;
       case "glass":
-        return `p-2.5 bg-white/20 dark:bg-white/5 border border-white/20 text-white rounded-xl`;
+        return `p-2.5 ${colors} rounded-xl shadow-sm`;
       case "frameless":
-        return `p-2.5 bg-transparent ${type === "blue" ? "text-blue-500" : "text-emerald-500"} rounded-lg`;
+        return `p-2.5 bg-transparent ${type === "blue" ? "text-blue-600 dark:text-blue-400" : "text-emerald-600 dark:text-emerald-400"} rounded-lg`;
       case "classic":
       default:
-        return `p-2.5 ${colors} rounded-xl`;
+        return `p-2.5 ${colors} rounded-xl shadow-sm`;
     }
   };
 
@@ -143,26 +144,26 @@ export default function PaymentScreen({
     if (variant === "primary") {
       switch (style) {
         case "glass":
-          return "flex-1 bg-white/20 dark:bg-white/10 hover:bg-white/30 dark:hover:bg-white/15 border border-white/20 text-white font-extrabold py-2.5 rounded-xl text-xs tracking-wider cursor-pointer transition-all duration-300 uppercase";
+          return "flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold py-2.5 rounded-xl text-xs tracking-wider cursor-pointer transition-all duration-300 shadow-md uppercase";
         case "frameless":
           return "flex-1 bg-gradient-to-r from-amber-700 via-rose-700 to-amber-700 hover:from-amber-600 hover:via-rose-600 hover:to-amber-600 text-white font-serif font-bold py-2.5 rounded-xl text-xs tracking-wider cursor-pointer transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 uppercase";
         case "neobrutalist":
           return "flex-1 bg-[#ea580c] text-white border-4 border-black dark:border-white font-black py-2.5 rounded-none text-xs tracking-wider shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none cursor-pointer transition-all uppercase";
         case "classic":
         default:
-          return "flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold py-2.5 rounded-xl text-xs tracking-wider border-none cursor-pointer transition-all duration-300 shadow-sm";
+          return "flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold py-2.5 rounded-xl text-xs tracking-wider border-none cursor-pointer transition-all duration-300 shadow-md";
       }
     } else {
       switch (style) {
         case "glass":
-          return "flex-1 bg-transparent border border-white/10 text-white/70 hover:text-white hover:bg-white/10 text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300 uppercase";
+          return "flex-1 bg-slate-100 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 font-semibold text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300 uppercase";
         case "frameless":
-          return "flex-1 bg-transparent border border-amber-750/30 text-amber-800 dark:text-amber-500 hover:bg-amber-50/50 dark:hover:bg-stone-900/50 text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300 uppercase";
+          return "flex-1 bg-transparent border border-amber-700/30 text-amber-900 dark:text-amber-400 hover:bg-amber-100/50 dark:hover:bg-stone-900/50 text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300 uppercase";
         case "neobrutalist":
           return "flex-1 bg-white dark:bg-zinc-850 text-black dark:text-white border-4 border-black dark:border-white font-bold text-xs py-2.5 rounded-none shadow-[3px_3px_0px_0px_#000000] dark:shadow-[3px_3px_0px_0px_#ffffff] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_#000000] dark:shadow-[2px_2px_0px_0px_#ffffff] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none cursor-pointer transition-all uppercase";
         case "classic":
         default:
-          return "flex-1 bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900/40 text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300";
+          return "flex-1 bg-slate-100 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 font-semibold text-xs py-2.5 rounded-xl cursor-pointer transition-all duration-300";
       }
     }
   };
@@ -170,14 +171,14 @@ export default function PaymentScreen({
   const getQrContainerClasses = (style?: string) => {
     switch (style) {
       case "glass":
-        return "p-3 bg-white rounded-2xl border border-white/20 shadow-inner flex items-center justify-center animate-scale-up relative overflow-hidden";
+        return "p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-inner flex items-center justify-center animate-scale-up relative overflow-hidden max-w-[240px] max-h-[300px] w-full mx-auto";
       case "frameless":
-        return "p-3 bg-transparent rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-center animate-scale-up relative overflow-hidden";
+        return "p-3 bg-transparent rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center justify-center animate-scale-up relative overflow-hidden max-w-[240px] max-h-[300px] w-full mx-auto";
       case "neobrutalist":
-        return "p-3 bg-white border-4 border-black dark:border-white shadow-[4px_4px_0px_0px_#000000] rounded-none flex items-center justify-center animate-scale-up relative overflow-hidden";
+        return "p-3 bg-white border-4 border-black dark:border-white shadow-[4px_4px_0px_0px_#000000] rounded-none flex items-center justify-center animate-scale-up relative overflow-hidden max-w-[240px] max-h-[300px] w-full mx-auto";
       case "classic":
       default:
-        return "p-3 bg-white rounded-2xl border border-zinc-200 shadow-inner flex items-center justify-center animate-scale-up relative overflow-hidden";
+        return "p-3 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-inner flex items-center justify-center animate-scale-up relative overflow-hidden max-w-[240px] max-h-[300px] w-full mx-auto";
     }
   };
 
@@ -199,12 +200,11 @@ export default function PaymentScreen({
     );
   }
 
-  return (
+  const content = (
     <div className={getCardStyleClasses(cardStyle)}>
       {cardStyle !== "frameless" && cardStyle !== "neobrutalist" && (
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-blue-500/0 via-blue-500/35 to-blue-500/0" />
       )}
-
       {/* Figma-like State Switcher (only in builder/editor mode) */}
       {onEditField && (
         <div className="w-full flex bg-zinc-100 dark:bg-zinc-900 p-0.5 rounded-xl gap-0.5 border border-zinc-200/50 dark:border-zinc-800/60 shadow-inner z-30 mb-1">
@@ -237,28 +237,27 @@ export default function PaymentScreen({
           ))}
         </div>
       )}
-
       {/* Header */}
       <div>
-        <h2 className={`text-xl font-bold text-zinc-900 dark:text-[#e3e3e3] tracking-tight ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Rincian Pembayaran</h2>
-        <p className="text-zinc-500 dark:text-zinc-400 text-xs mt-1.5 leading-relaxed">
-          Pilih metode pembayaran untuk sesi foto di <strong className="text-zinc-800 dark:text-zinc-200 font-semibold">{eventName}</strong>.
+        <h2 className={`text-xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Rincian Pembayaran</h2>
+        <p className="text-slate-600 dark:text-zinc-400 text-xs mt-1.5 leading-relaxed">
+          Pilih metode pembayaran untuk sesi foto di <strong className="text-slate-900 dark:text-zinc-200 font-semibold">{eventName}</strong>.
         </p>
       </div>
 
       {/* Billing Info Summary */}
       <div className={getSummaryBoxClasses(cardStyle)}>
         <div className="flex justify-between items-center text-xs">
-          <span className="text-zinc-500 font-medium">Nama Tamu</span>
-          <span className="text-zinc-800 dark:text-zinc-300 font-semibold truncate max-w-[180px]">{customerName}</span>
+          <span className="text-slate-600 dark:text-zinc-400 font-semibold">Nama Tamu</span>
+          <span className="text-slate-900 dark:text-zinc-100 font-bold truncate max-w-[180px]">{customerName}</span>
         </div>
-        <div className={`flex justify-between items-center text-xs border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-zinc-200 dark:border-zinc-900"} pt-2.5`}>
-          <span className="text-zinc-500 font-medium">Jumlah Sesi</span>
-          <span className="text-zinc-800 dark:text-zinc-300 font-semibold font-mono">{sessionsCount} Sesi</span>
+        <div className={`flex justify-between items-center text-xs border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-slate-200 dark:border-zinc-700/80"} pt-2.5`}>
+          <span className="text-slate-600 dark:text-zinc-400 font-semibold">Jumlah Sesi</span>
+          <span className="text-slate-900 dark:text-zinc-100 font-bold font-mono">{sessionsCount} Sesi</span>
         </div>
-        <div className={`flex justify-between items-center text-sm border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-zinc-200 dark:border-zinc-900"} pt-2.5 font-bold`}>
-          <span className="text-zinc-650 dark:text-zinc-400">Total Tagihan</span>
-          <span className={`${cardStyle === "neobrutalist" ? "text-[#ea580c] dark:text-amber-400 font-black" : "text-blue-650 dark:text-blue-450"} font-mono`}>{formatPrice(totalPrice)}</span>
+        <div className={`flex justify-between items-center text-sm border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-slate-200 dark:border-zinc-700/80"} pt-2.5 font-bold`}>
+          <span className="text-slate-900 dark:text-zinc-100 font-bold">Total Tagihan</span>
+          <span className={`${cardStyle === "neobrutalist" ? "text-amber-700 dark:text-amber-400 font-black" : "text-blue-600 dark:text-blue-400"} font-mono font-extrabold text-base`}>{formatPrice(totalPrice)}</span>
         </div>
       </div>
 
@@ -270,20 +269,20 @@ export default function PaymentScreen({
           </div>
           <div>
             <h3 className="text-sm font-bold text-emerald-600 dark:text-emerald-400">Pembayaran Berhasil!</h3>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">Mengalihkan ke kamera...</p>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono mt-1">Mengalihkan ke kamera...</p>
           </div>
         </div>
       ) : isProcessing ? (
         <div className="w-full py-8 flex flex-col items-center gap-4">
           <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
           <div>
-            <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">Memproses Transaksi</h3>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">Mohon tunggu sebentar...</p>
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-zinc-200">Memproses Transaksi</h3>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono mt-1">Mohon tunggu sebentar...</p>
           </div>
         </div>
       ) : !method ? (
         <div className="w-full flex flex-col gap-3">
-          <span className="text-[9px] text-zinc-400 dark:text-zinc-550 font-mono block tracking-wider uppercase font-bold text-left mb-1">PILIH METODE BAYAR</span>
+          <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono block tracking-wider uppercase font-bold text-left mb-1">PILIH METODE BAYAR</span>
           <button
             type="button"
             onClick={(e) => {
@@ -300,8 +299,8 @@ export default function PaymentScreen({
                 <QrCode className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className={`text-xs font-bold text-zinc-800 dark:text-zinc-200 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>QRIS (Otomatis)</p>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-500 mt-0.5">Bayar instan pakai Gopay, OVO, ShopeePay, dll.</p>
+                <p className={`text-xs font-bold text-slate-900 dark:text-zinc-100 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>QRIS (Otomatis)</p>
+                <p className="text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5 font-medium">Bayar instan pakai Gopay, OVO, ShopeePay, dll.</p>
               </div>
             </div>
             {onEditField ? (
@@ -309,7 +308,7 @@ export default function PaymentScreen({
                 Edit QRIS
               </div>
             ) : (
-              <ArrowRight className="w-4 h-4 text-zinc-400 dark:text-zinc-650 group-hover/btn:text-zinc-700 group-hover/btn:dark:text-zinc-300 group-hover/btn:translate-x-0.5 transition-all" strokeWidth={1.5} />
+              <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover/btn:text-slate-900 group-hover/btn:dark:text-zinc-100 group-hover/btn:translate-x-0.5 transition-all" strokeWidth={2} />
             )}
           </button>
           <button
@@ -328,16 +327,16 @@ export default function PaymentScreen({
                 <Banknote className="w-5 h-5" strokeWidth={1.5} />
               </div>
               <div>
-                <p className={`text-xs font-bold text-zinc-800 dark:text-zinc-200 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Tunai / Cash</p>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-500 mt-0.5">Bayar cash langsung ke kasir/operator booth.</p>
+                <p className={`text-xs font-bold text-slate-900 dark:text-zinc-100 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Tunai / Cash</p>
+                <p className="text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5 font-medium">Bayar cash langsung ke kasir/operator booth.</p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-400 dark:text-zinc-600 group-hover/btn:text-zinc-700 group-hover/btn:dark:text-zinc-300 group-hover/btn:translate-x-0.5 transition-all" strokeWidth={1.5} />
+            <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover/btn:text-slate-900 group-hover/btn:dark:text-zinc-100 group-hover/btn:translate-x-0.5 transition-all" strokeWidth={2} />
           </button>
         </div>
       ) : method === "qris" ? (
         <div className="w-full flex flex-col items-center gap-5">
-          <span className="text-[9px] text-zinc-650 dark:text-zinc-500 font-mono block tracking-wider uppercase font-bold text-left w-full mb-1">SCAN QRIS UNTUK BAYAR</span>
+          <span className="text-[10px] text-slate-600 dark:text-zinc-400 font-mono block tracking-wider uppercase font-bold text-left w-full mb-1">SCAN QRIS UNTUK BAYAR</span>
           <div 
             onClick={(e) => {
               if (onEditField) {
@@ -373,7 +372,7 @@ export default function PaymentScreen({
                 `qris-pay-glowbooth-${Date.now()}-${totalPrice}`
               )}`}
               alt="QRIS Code"
-              className="w-[170px] h-[170px] rounded object-contain relative z-10"
+              className="max-w-[220px] max-h-[260px] w-auto h-auto rounded object-contain relative z-10 my-auto"
             />
             {onEditField && (
               <>
@@ -401,7 +400,7 @@ export default function PaymentScreen({
               </>
             )}
           </div>
-          <div className={`flex gap-3 w-full border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-zinc-200 dark:border-zinc-900"} pt-4 mt-2`}>
+          <div className={`flex gap-3 w-full border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-slate-200 dark:border-zinc-800"} pt-4 mt-2`}>
             <button
               type="button"
               onClick={() => {
@@ -412,7 +411,7 @@ export default function PaymentScreen({
               }}
               className={getActionButtonClasses(cardStyle, "secondary")}
             >
-              <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={1.5} />
+              <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={2} />
               Kembali
             </button>
             <button
@@ -426,28 +425,28 @@ export default function PaymentScreen({
         </div>
       ) : (
         <div className="w-full flex flex-col items-center gap-5">
-          <span className="text-[9px] text-zinc-650 dark:text-zinc-500 font-mono block tracking-wider uppercase font-bold text-left w-full mb-1">PEMBAYARAN TUNAI</span>
+          <span className="text-[10px] text-slate-600 dark:text-zinc-400 font-mono block tracking-wider uppercase font-bold text-left w-full mb-1">PEMBAYARAN TUNAI</span>
           <div className={getSummaryBoxClasses(cardStyle)}>
             <div className="flex items-start gap-3">
-              <div className={`w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 text-xs font-mono font-bold ${cardStyle === "neobrutalist" ? "border-2 border-black rounded-none" : ""}`}>1</div>
+              <div className={`w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 text-xs font-mono font-bold ${cardStyle === "neobrutalist" ? "border-2 border-black rounded-none" : ""}`}>1</div>
               <div>
-                <p className={`text-xs font-semibold text-zinc-800 dark:text-zinc-300 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Serahkan Uang</p>
-                <p className="text-[10px] text-zinc-650 dark:text-zinc-500 mt-0.5 leading-relaxed">
-                  Serahkan uang tunai sebesar <strong className="text-zinc-800 dark:text-zinc-400 font-semibold">{formatPrice(totalPrice)}</strong> kepada operator booth.
+                <p className={`text-xs font-bold text-slate-900 dark:text-zinc-100 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Serahkan Uang</p>
+                <p className="text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5 leading-relaxed">
+                  Serahkan uang tunai sebesar <strong className="text-slate-900 dark:text-zinc-200 font-bold">{formatPrice(totalPrice)}</strong> kepada operator booth.
                 </p>
               </div>
             </div>
-            <div className={`flex items-start gap-3 border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-zinc-200 dark:border-zinc-900/60"} pt-3`}>
-              <div className={`w-6 h-6 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 text-xs font-mono font-bold ${cardStyle === "neobrutalist" ? "border-2 border-black rounded-none" : ""}`}>2</div>
+            <div className={`flex items-start gap-3 border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-slate-200 dark:border-zinc-700/60"} pt-3`}>
+              <div className={`w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0 text-xs font-mono font-bold ${cardStyle === "neobrutalist" ? "border-2 border-black rounded-none" : ""}`}>2</div>
               <div>
-                <p className={`text-xs font-semibold text-zinc-800 dark:text-zinc-300 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Konfirmasi Operator</p>
-                <p className="text-[10px] text-zinc-650 dark:text-zinc-500 mt-0.5 leading-relaxed">
+                <p className={`text-xs font-bold text-slate-900 dark:text-zinc-100 ${cardStyle === "neobrutalist" ? "uppercase font-black" : ""}`}>Konfirmasi Operator</p>
+                <p className="text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5 leading-relaxed">
                   Setelah operator menerima pembayaran, klik tombol di bawah untuk mengaktifkan kamera.
                 </p>
               </div>
             </div>
           </div>
-          <div className={`flex gap-3 w-full border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-zinc-200 dark:border-zinc-900"} pt-4 mt-2`}>
+          <div className={`flex gap-3 w-full border-t ${cardStyle === "neobrutalist" ? "border-black dark:border-white" : "border-slate-200 dark:border-zinc-800"} pt-4 mt-2`}>
             <button
               type="button"
               onClick={() => {
@@ -458,7 +457,7 @@ export default function PaymentScreen({
               }}
               className={getActionButtonClasses(cardStyle, "secondary")}
             >
-              <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={1.5} />
+              <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={2} />
               Kembali
             </button>
             <button
@@ -475,14 +474,24 @@ export default function PaymentScreen({
         <button
           type="button"
           onClick={onCancel}
-          className={`text-xs font-mono text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900/20 py-2.5 rounded-xl cursor-pointer w-full mt-2 transition-all flex items-center justify-center ${
+          className={`text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-200 hover:bg-slate-200/60 dark:hover:bg-zinc-800/60 py-2.5 rounded-xl cursor-pointer w-full mt-2 transition-all flex items-center justify-center ${
             cardStyle === "neobrutalist" ? "border-2 border-black hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_0px_#000000] rounded-none text-black dark:text-white dark:border-white bg-[#FFF6E9] dark:bg-zinc-900 font-bold uppercase" : ""
           }`}
         >
-          <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={1.5} />
+          <ArrowLeft className="w-3.5 h-3.5 mr-1 inline-block" strokeWidth={2} />
           Batalkan Pendaftaran
         </button>
       )}
+    </div>
+  );
+
+  if (onEditField) {
+    return content;
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fade-in overflow-y-auto">
+      {content}
     </div>
   );
 }
